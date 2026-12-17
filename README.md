@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-103A4A?style=flat-square&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/Streamlit-Web_App-D92D20?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/>
-  <img src="https://img.shields.io/badge/Gemini_API-Flash_%26_Pro-5DA698?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini API"/>
+  <img src="https://img.shields.io/badge/google--genai-3.5_&_3.8_Flash-5DA698?style=flat-square&logo=googlegemini&logoColor=white" alt="Google GenAI"/>
   <img src="https://img.shields.io/badge/Light_%26_Dark-Theme_Parity-7BC4F6?style=flat-square" alt="Dual Theme"/>
 </p>
 
@@ -80,7 +80,7 @@ flowchart LR
 ## 4. Models Used, Hyperparameter Tuning & Prompt Refinement
 
 ### Model Strategy & Resilience
-While the course brief originally referenced Gemini 1.5 Pro, legacy `1.5`, `2.0`, and `2.5` endpoints have been retired or deprecated by Dec 2026. Our `call_gemini_coach()` and `discover_live_models()` pipeline in [app.py](app.py) uses the modern **`google-genai`** SDK with legacy fallback and `/v1beta/models` live discovery, routing cleanly across active **`gemini-3.8-flash`**, **`gemini-4-hydrogen`**, **`gemini-4-carbon`**, **`gemini-4-neon`**, and **`gemini-3.5-flash-lite`** models with automatic sampling-parameter fallback when newer models tighten decoding args.
+While the course brief originally referenced Gemini 1.5 Pro, legacy `1.5`, `2.0`, and `2.5` endpoints have been retired or deprecated by late 2026. Our `call_gemini_coach()` pipeline in [app.py](app.py) uses **`google-genai`** (`genai.Client`, `types`, `errors`) routing cleanly across **`gemini-3.5-flash-lite`** (default), **`gemini-3.8-flash`** (richer positional reasoning), and **`gemini-3.1-flash-lite`** (lightweight backup) with `3`-attempt exponential backoff (`1s`, `2s`, `4s`) on `429`/`503` errors and exact **Raw Gemini Output** inspection inside the `Prompt & JSON` output mode.
 
 ### Hyperparameter Policy
 
@@ -124,7 +124,7 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
 
 | Verification Suite | Scope Checked | Result Observed |
 | :--- | :--- | :--- |
-| **Automated AppTest (`verify_app.py`)** | Zero-black Welcome CSS rule, active Dec 2026 model list (`gemini-3.8-flash` / `4-series`), compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, dual-theme `Altair` load chart, Welcome-to-Dashboard flow, Dark Mode toggle, mocked JSON plan rendering, and Run Logs | All assertions passed cleanly (`0` unhandled exceptions) |
+| **Automated AppTest (`verify_app.py`)** | Zero-black Welcome CSS rule, active free-tier model chain (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-3.1-flash-lite`), mocked `429` exponential-backoff retry flow, compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, dual-theme `Altair` load chart, Welcome-to-Dashboard flow, Dark Mode toggle, and Run Logs | All assertions passed cleanly (`0` unhandled exceptions) |
 | **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Shared compiler assertions across all `10` prompts (`P01` to `P10`) verifying active injury, pain stage, and allergy constraints populate deterministically before API dispatch | `10 / 10` prompts verified; live sweep cells ready to execute with `GEMINI_API_KEY` |
 | **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes) and `412x915` (Mobile) | Flush-top Apple Dynamic Island welcome screen (`mascot_wave.webp` / `coach_3d.png`), Split-Rail Coaching Playbook Desk (`P01-P10`), Safety Contraindications bar, `Why This Fits Your Position & Body`, Zero-Gear Grassroots Swap, numbered `Drill + Why` cards, 7-day schedule table, `Altair` chart, Edge Case Contrast tab, readable Light & Dark inputs/sidebar expanders, and `0px` horizontal overflow on mobile (`0` console errors) |
 

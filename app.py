@@ -21,15 +21,12 @@ from PIL import Image
 
 try:
     from google import genai as genai_modern
+    from google.genai import errors as genai_errors
     from google.genai import types as genai_types
 except Exception:
     genai_modern = None
+    genai_errors = None
     genai_types = None
-
-try:
-    import google.generativeai as genai_legacy
-except Exception:
-    genai_legacy = None
 
 load_dotenv()
 
@@ -88,11 +85,9 @@ INTENSITIES = ["Low / Recovery", "Moderate Skill Build", "High / Tournament Prep
 COACH_TONES = ["Supportive Youth Mentor", "Match-Day Tactician", "Structured Rehab Specialist"]
 
 ACTIVE_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-4-hydrogen",
-    "gemini-4-carbon",
-    "gemini-4-neon",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-lite",
 ]
 
 COACH_PROMPTS = [
@@ -403,14 +398,18 @@ def discover_live_models(api_key: str) -> list[str]:
 
 
 def resolve_api_key() -> str:
-    if st.session_state.api_key_override.strip():
-        return st.session_state.api_key_override.strip()
-    try:
-        if "GEMINI_API_KEY" in st.secrets and st.secrets["GEMINI_API_KEY"]:
-            return str(st.secrets["GEMINI_API_KEY"]).strip()
-    except Exception:
-        pass
-    return os.getenv("GEMINI_API_KEY", "").strip()
+    # NOTE: Keep real GEMINI_API_KEY values inside gitignored .streamlit/secrets.toml or
+    # Streamlit Cloud Secrets (never hardcoded in tracked files; revoke test keys after grading).
+    for cand in (st.session_state.api_key_override, None, os.getenv("GEMINI_API_KEY", "")):
+        if cand is None:
+            try:
+                cand = str(st.secrets.get("GEMINI_API_KEY", ""))
+            except Exception:
+                cand = ""
+        cleaned = (cand or "").strip()
+        if cleaned and cleaned != "paste-your-key-here":
+            return cleaned
+    return ""
 
 
 def build_coachbot_prompt(athlete: dict, prompt_cfg: dict, custom_note: str, weather: dict | None) -> tuple[str, str]:
@@ -451,50 +450,50 @@ def _extract_json(raw_text: str) -> dict:
 def call_gemini_coach(sys_msg: str, user_msg: str, model_name: str, temp: float, top_p: float, top_k: int, api_key: str, model_pool: list[str] | None = None) -> tuple[dict | None, dict]:
     t0 = time.perf_counter()
     pool = model_pool or ACTIVE_MODELS
-    tried = [model_name] + [m for m in pool if m != model_name][:3]
+    tried = [model_name] + [m for m in pool if m != model_name]
     err = ""
     for cand in tried:
         if genai_modern is not None:
-            for use_sampling in (True, False):
-                try:
-                    client = genai_modern.Client(api_key=api_key)
-                    cfg_kw = {"system_instruction": sys_msg, "response_mime_type": "application/json"}
-                    if use_sampling:
-                        cfg_kw.update({"temperature": float(temp), "top_p": float(top_p), "top_k": int(top_k)})
-                    resp = client.models.generate_content(model=cand, contents=user_msg, config=genai_types.GenerateContentConfig(**cfg_kw))
-                    return _extract_json(resp.text), {"model": cand, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "OK (GenAI)", "error": ""}
-                except Exception as exc:
-                    err = f"{cand}: {exc}"
-                    if use_sampling and any(w in err.lower() for w in ("temperature", "top_p", "top_k", "unsupported")):
-                        continue
-                    break
-        for use_sampling in (True, False):
+            client = genai_modern.Client(api_key=api_key)
+            for attempt in range(3):
+                for use_sampling in (True, False):
+                    try:
+                        cfg_kw = {"system_instruction": sys_msg, "response_mime_type": "application/json"}
+                        if use_sampling:
+                            cfg_kw.update({"temperature": float(temp), "top_p": float(top_p), "top_k": int(top_k)})
+                        resp = client.models.generate_content(model=cand, contents=user_msg, config=genai_types.GenerateContentConfig(**cfg_kw))
+                        raw_txt = getattr(resp, "text", "") or ""
+                        if raw_txt.strip():
+                            return _extract_json(raw_txt), {"model": cand, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "OK (google-genai)", "error": "", "raw_text": raw_txt}
+                    except Exception as exc:
+                        err = f"{cand}: {exc}"
+                        code = getattr(exc, "code", None)
+                        if (genai_errors and isinstance(exc, genai_errors.APIError) and code in (429, 503)) or code in (429, 503) or any(x in err for x in ("429", "503", "UNAVAILABLE")):
+                            time.sleep(2 ** attempt)
+                            break
+                        if use_sampling and any(w in err.lower() for w in ("temperature", "top_p", "top_k", "unsupported")):
+                            continue
+                        break
+        for attempt in range(2):
             try:
-                gcfg = {"responseMimeType": "application/json"}
-                if use_sampling:
-                    gcfg.update({"temperature": float(temp), "topP": float(top_p), "topK": int(top_k)})
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{cand}:generateContent",
                     params={"key": api_key},
-                    json={"system_instruction": {"parts": [{"text": sys_msg}]}, "contents": [{"parts": [{"text": user_msg}]}], "generationConfig": gcfg},
+                    json={"system_instruction": {"parts": [{"text": sys_msg}]}, "contents": [{"parts": [{"text": user_msg}]}], "generationConfig": {"temperature": float(temp), "topP": float(top_p), "topK": int(top_k), "responseMimeType": "application/json"}},
                     timeout=30,
                 )
                 if r.ok:
-                    return _extract_json(r.json()["candidates"][0]["content"]["parts"][0]["text"]), {"model": cand, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "OK (REST)", "error": ""}
+                    raw_txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    return _extract_json(raw_txt), {"model": cand, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "OK (REST)", "error": "", "raw_text": raw_txt}
                 err = f"{cand} HTTP {r.status_code}: {r.text[:120]}"
-                if not (use_sampling and r.status_code == 400):
-                    break
+                if r.status_code in (429, 503):
+                    time.sleep(2 ** attempt)
+                    continue
+                break
             except Exception as exc:
                 err = f"{cand}: {exc}"
                 break
-        if genai_legacy is not None:
-            try:
-                genai_legacy.configure(api_key=api_key)
-                resp = genai_legacy.GenerativeModel(model_name=cand, system_instruction=sys_msg).generate_content(user_msg, generation_config={"temperature": float(temp), "top_p": float(top_p), "top_k": int(top_k)})
-                return _extract_json(resp.text), {"model": cand, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "OK (Legacy)", "error": ""}
-            except Exception as exc:
-                err = f"{cand}: {exc}"
-    return None, {"model": model_name, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "Error", "error": err}
+    return None, {"model": model_name, "latency_ms": int((time.perf_counter() - t0) * 1000), "status": "Error", "error": err, "raw_text": ""}
 
 
 def render_coach_chart(chart_rows: list[dict], chart_type: str, dark: bool) -> plt.Figure:
@@ -686,7 +685,7 @@ else:
             custom_note = st.text_area("2. Specific Question, Pain Note, or Slang Triage", key="custom_note_input", height=84, placeholder="e.g., My knee hurts before match tomorrow coach help me...")
 
             m1, m2 = st.columns([1.3, 1.0], gap="small")
-            m_choice = m1.selectbox("Gemini Model (Live Dec 2026)", model_pool, index=0)
+            m_choice = m1.selectbox("Gemini Model (Live)", ACTIVE_MODELS, index=0)
             t_def = 0.25 if athlete["injuries"] else active_p["temp"]
             u_temp = m2.slider("Temp", 0.10, 0.95, float(t_def), 0.05)
 
@@ -755,6 +754,10 @@ else:
                     d1.info("Before (Unstructured AI Paragraph): Drink plenty of water, do warm-ups and interval sprints three times weekly, eat carbohydrates and protein, and stop if anything hurts.")
                     d2.success("\n\n".join(f"- {d}" for d in res.get("main_drills", [])))
                 elif out_mode == "Prompt & JSON":
+                    if meta.get("raw_text"):
+                        st.markdown("**Exact Raw Gemini Output**")
+                        st.code(meta["raw_text"], language="json")
+                    st.markdown("**Compiled System & User Prompt**")
                     st.code(st.session_state.last_compiled_prompt, language="markdown")
                     st.json(res)
                 else:
