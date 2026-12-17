@@ -22,7 +22,7 @@
 
 | Artifact | Purpose | Direct Link |
 | :--- | :--- | :--- |
-| **Main Web App** | Streamlit coaching studio, 10 workflows, charts, and logs | [app.py](app.py) |
+| **Main Web App** | Split-Rail Athletic Workbench, `P01` to `P10` workflows, `Altair` load chart, and diagnostics | [app.py](app.py) |
 | **Experiment Notebook** | Prompt compiler checks, refinement ledger, and live tuning sweeps | [experiments.ipynb](experiments.ipynb) |
 | **Dependencies** | Exact package manifest for Streamlit Cloud deployment | [requirements.txt](requirements.txt) |
 | **Theme Configuration** | Dual Light (`#F7E7BE`) and Dark (`#000000` + `#EF4444`) config | [.streamlit/config.toml](.streamlit/config.toml) |
@@ -69,10 +69,10 @@ Before writing application code, I sketched a calm sky-blue (`#7BC4F6`) welcome 
 ```mermaid
 flowchart LR
     U["Welcome Screen (#7BC4F6 + #5DA698 + #F7E7BE)"] --> P["Athlete Profile (Sport, Position, Multi-Injury, Diet, Allergies)"]
-    P --> F["Prompt Compiler (P01 to P10 + Open-Meteo Weather)"]
-    F --> M["Gemini API Engine (Flash / Pro + Temp / Top-P / Top-K)"]
-    M --> V["Structured Output (Avoid Banner, Drills, Pandas Table, Chart)"]
-    V --> L["Session Diagnostic Logs & Markdown / CSV Export"]
+    P --> F["Prompt Compiler (P01 to P10 + Pain Stage + Open-Meteo Heat)"]
+    F --> M["Gemini Engine (3.8 / 4 Series + Temp / Top-P / Top-K)"]
+    M --> V["Structured Dossier (Contraindications, Position Fit, Drills, 7-Day Table, Altair Chart)"]
+    V --> L["Before/After Diff, Role Feedback & Markdown / CSV Export"]
 ```
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
@@ -80,7 +80,7 @@ flowchart LR
 ## 4. Models Used, Hyperparameter Tuning & Prompt Refinement
 
 ### Model Strategy & Resilience
-While the course brief originally referenced Gemini 1.5 Pro, legacy `1.5` endpoints have been retired upstream. Our `call_gemini_coach()` pipeline in [app.py](app.py) preserves clean `google-generativeai` configuration while routing across active **`gemini-2.5-flash`**, **`gemini-2.5-pro`**, and **`gemini-2.0-flash`** models with an automatic HTTPS REST fallback (`requests`) and structured error logging.
+While the course brief originally referenced Gemini 1.5 Pro, legacy `1.5`, `2.0`, and `2.5` endpoints have been retired or deprecated by Dec 2026. Our `call_gemini_coach()` and `discover_live_models()` pipeline in [app.py](app.py) uses the modern **`google-genai`** SDK with legacy fallback and `/v1beta/models` live discovery, routing cleanly across active **`gemini-3.8-flash`**, **`gemini-4-hydrogen`**, **`gemini-4-carbon`**, **`gemini-4-neon`**, and **`gemini-3.5-flash-lite`** models with automatic sampling-parameter fallback when newer models tighten decoding args.
 
 ### Hyperparameter Policy
 
@@ -124,12 +124,12 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
 
 | Verification Suite | Scope Checked | Result Observed |
 | :--- | :--- | :--- |
-| **Automated AppTest (`verify_app.py`)** | Zero-black Welcome CSS rule, compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` compiler bounds, dual-theme Matplotlib charts, Welcome-to-Dashboard flow, Dark Mode toggle, mocked JSON plan rendering, and Session Logs tab | All assertions passed cleanly (`0` unhandled exceptions) |
-| **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Shared compiler assertions across all `10` prompts (`P01` to `P10`) verifying active injury and allergy constraints populate deterministically before API dispatch | `10 / 10` prompts verified; live sweep cells ready to execute once `GEMINI_API_KEY` is placed in `.env` |
-| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes) and `412x915` (Mobile) | Flush-top Apple Dynamic Island welcome screen (`coach_3d.png` fallback), minimalist top studio bar, interactive Injury Swap & Load Optimizer, 2-column Bento Coaching Cards (`Drill + Biomechanical Why`), interactive Altair telemetry chart, readable Light & Dark inputs/tables, and zero horizontal overflow on mobile (`0` console errors) |
+| **Automated AppTest (`verify_app.py`)** | Zero-black Welcome CSS rule, active Dec 2026 model list (`gemini-3.8-flash` / `4-series`), compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, dual-theme `Altair` load chart, Welcome-to-Dashboard flow, Dark Mode toggle, mocked JSON plan rendering, and Run Logs | All assertions passed cleanly (`0` unhandled exceptions) |
+| **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Shared compiler assertions across all `10` prompts (`P01` to `P10`) verifying active injury, pain stage, and allergy constraints populate deterministically before API dispatch | `10 / 10` prompts verified; live sweep cells ready to execute with `GEMINI_API_KEY` |
+| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes) and `412x915` (Mobile) | Flush-top Apple Dynamic Island welcome screen (`mascot_wave.webp` / `coach_3d.png`), Split-Rail Coaching Playbook Desk (`P01-P10`), Safety Contraindications bar, `Why This Fits Your Position & Body`, Zero-Gear Grassroots Swap, numbered `Drill + Why` cards, 7-day schedule table, `Altair` chart, Edge Case Contrast tab, readable Light & Dark inputs/sidebar expanders, and `0px` horizontal overflow on mobile (`0` console errors) |
 
 ### API Key & Custom Mascot Setup
-1. Provision a Gemini API key via [Google AI Studio](https://aistudio.google.com/app/apikey), set `GEMINI_API_KEY` inside `.env` (or Streamlit Cloud Secrets), and store your redacted key creation screenshot at `assets/screenshots/api_key_setup.png`.
+1. Provision a Gemini API key via [Google AI Studio](https://aistudio.google.com/app/apikey) and set `GEMINI_API_KEY` inside `.env` (or Streamlit Cloud Secrets). Use **Preview P01** on the Playbook Desk anytime to inspect structured benchmarks without spending API quota.
 2. Optional waving mascot video: place your `.mp4` / `.mov` clip in `assets/mascot/` or run `python Docs/extract_mascot_frames.py path/to/video.mp4` to extract transparent WebP frames (`mascot_wave.webp`). When no animated WebP/frames exist, the transparent 3D coach image (`assets/mascot/coach_3d.png`) renders automatically as the fallback.
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
