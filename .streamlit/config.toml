@@ -1,0 +1,18 @@
+[theme]
+font = "sans serif"
+
+[theme.light]
+primaryColor = "#D92D20"
+backgroundColor = "#FBF7EC"
+secondaryBackgroundColor = "#F7E7BE"
+textColor = "#111827"
+
+[theme.dark]
+primaryColor = "#EF4444"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#111418"
+textColor = "#F5F2EB"
+
+[global]
+minCachedMessageSize = 5000000
+maxCachedMessageAge = 100

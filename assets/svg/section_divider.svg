@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 28" width="880" height="28" role="presentation">
+  <defs>
+    <linearGradient id="div_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7BC4F6" stop-opacity="0.05"/>
+      <stop offset="35%" stop-color="#5DA698" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#D92D20" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#5DA698" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#7BC4F6" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <line x1="20" y1="14" x2="404" y2="14" stroke="url(#div_grad)" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="410,14 422,14 429,5 438,23 446,10 452,14 470,14" fill="none" stroke="#D92D20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="476" y1="14" x2="860" y2="14" stroke="url(#div_grad)" stroke-width="2" stroke-linecap="round"/>
+</svg>
