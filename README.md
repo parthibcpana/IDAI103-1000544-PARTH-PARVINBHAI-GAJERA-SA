@@ -22,7 +22,7 @@
 
 | Artifact | Purpose | Direct Link |
 | :--- | :--- | :--- |
-| **Main Web App** | Gamified 5-Pillar 3D Athlete Studio, XP & Badges, 1-Tap Countdown Timer, `P01` to `P10` workflows, `Altair` load chart, and `AI Tuning & Evaluator Lab` | [app.py](app.py) |
+| **Main Web App** | Purpose-driven Position & Injury-Safe Locker: `Today's Training` (5-card 3D deck, XP quests, 1-tap timer), `Match-Day Check-In & Hydration` (0-10 pain check + live heat fluids), and `Prompt & Tuning Lab` | [app.py](app.py) |
 | **Experiment Notebook** | Prompt compiler checks, refinement ledger, and live tuning sweeps | [experiments.ipynb](experiments.ipynb) |
 | **Dependencies** | Exact package manifest for Streamlit Cloud deployment | [requirements.txt](requirements.txt) |
 | **Theme Configuration** | Dual Light (`#F7E7BE`) and Dark (`#000000` + `#EF4444`) config | [.streamlit/config.toml](.streamlit/config.toml) |
@@ -68,11 +68,11 @@ Before writing application code, I sketched a calm sky-blue (`#7BC4F6`) welcome 
 
 ```mermaid
 flowchart LR
-    U["Welcome Screen (#7BC4F6 + #5DA698 + #F7E7BE + Live Sport Pill)"] --> P["Athlete Profile (Sport, Position, Multi-Injury, Diet, Allergies)"]
-    P --> F["Gamified 5-Pillar 3D Studio (P01 to P10 + Pain Stage + Open-Meteo Heat)"]
+    U["Welcome Screen (Sport, Position, Gear & Injury Shield)"] --> P["Instant Ready-To-Run Starter Session (0 XP Clean Start)"]
+    P --> F["Today's Training (5-Card 3D Deck + Match-Day Hydration & Pain Check-In)"]
     F --> M["Gemini Engine (3.5 / 3.8 / 3.1 Flash + Temp / Top-P / Top-K)"]
-    M --> V["Structured Playbook (Injury Shield, Bento Cards, Drill Quests, 1-Tap Timer, 7-Day Table, Altair Chart)"]
-    V --> L["AI Tuning & Evaluator Lab (Before/After Diff, Role Feedback & Markdown / CSV Export)"]
+    M --> V["Interactive Playbook (Safety Shield, Bento Swaps, Timer, Quests, 7-Day Table, Altair Chart)"]
+    V --> L["Prompt & Tuning Lab (Before/After Diff, Edge Suite, Role Feedback & CSV Export)"]
 ```
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
@@ -126,7 +126,7 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
 | :--- | :--- | :--- |
 | **Automated AppTest (`verify_app.py`)** | Light-forced Welcome CSS (`color-scheme: light !important`), `PILLAR_DECK` 5-card 3D workflow routing (`P01` to `P10`), active free-tier model chain (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-3.1-flash-lite`), mocked `429` exponential-backoff retry flow, compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, dual `Altair` + `Matplotlib` telemetry paths, gamified XP (`+25` sample, `+10` quest), and Dark Mode toggle | All assertions passed cleanly (`0` unhandled exceptions) |
 | **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Shared compiler assertions across all `10` prompts (`P01` to `P10`) verifying active injury, pain stage, and allergy constraints populate deterministically before API dispatch | `10 / 10` prompts verified; live sweep cells ready to execute once `GEMINI_API_KEY` is configured in `.env` |
-| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes + native `⋮` popover) and `412x915` (Mobile, collapsed sidebar) | Flush-top Apple Dynamic Island welcome screen (`mascot_wave.webp` / `coach_3d.png`) with instant sport badge sync, 3+2 3D Pillar Deck (`Conditioning`, `Safe Rehab`, `Tactics IQ`, `Fuel & Hydration`, `Mindset & Prep`), above-the-fold CTAs, interactive Drill Quests (`+10 XP` / `✓ Done`), 1-Tap Countdown Timer, crash-free `Load Evaluator Preset -> Studio`, clean Light/Dark code blocks & `Altair` axes, and `0px` horizontal overflow on mobile |
+| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes + Altair hover toolbar + native `⋮` popover) and `412x915` (Mobile, collapsed sidebar) | Clarity-first Welcome screen (`mascot_wave.webp` / `coach_3d.png`) capturing Name, Sport, Position, Equipment Tier, and Today's Pain/Injury with instant starter session on entry; full-width 5-card 3D deck (`Train`, `Safe Rehab`, `Tactics IQ`, `Fuel & Water`, `Focus Prep`) with zero truncation; interactive Match-Day Pain Check-In & Hydration tracker (`+250 ml / +5 XP`); Dark Mode transparent toggle pill and matching dark Altair toolbar; and `0px` horizontal overflow on mobile |
 
 ### Validated Simulation Excerpts
 
@@ -138,7 +138,7 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
 | **Kwame (`15`, Football Goalkeeper)** | `Wrist / Finger Caution`, `Return-to-Play`, `Skill-Drill Focused` | Eliminates heavy hand/arm impact loads while preserving lateral diving footwork & scanning cues tailored cleanly to Goalkeeper box demands |
 
 ### API Key & Custom Mascot Setup
-1. Provision a Gemini API key via [Google AI Studio](https://aistudio.google.com/app/apikey) and set `GEMINI_API_KEY` inside `.env` (or Streamlit Cloud Secrets). Use **Try Sample Plan** on `My Coaching Studio` anytime to inspect structured benchmarks without spending API quota.
+1. Provision a Gemini API key via [Google AI Studio](https://aistudio.google.com/app/apikey) and set `GEMINI_API_KEY` inside `.env` (or Streamlit Cloud Secrets). Use **Try Sample Plan** in `Today's Training` anytime to inspect structured benchmarks without spending API quota.
 2. Optional waving mascot video: place your `.mp4` / `.mov` clip in `assets/mascot/` or run `python Docs/extract_mascot_frames.py path/to/video.mp4` to extract transparent WebP frames (`mascot_wave.webp`). When no animated WebP/frames exist, the transparent 3D coach image (`assets/mascot/coach_3d.png`) renders automatically as the fallback.
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
