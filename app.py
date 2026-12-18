@@ -46,7 +46,7 @@ def render_html(markup: str) -> None:
 
 
 # ------------------------------------------------------------------------------
-# DOMAIN DATA: SPORTS, INJURIES, 5-CARD 3D DECK & ALL 10 BRIEF WORKFLOWS (P01-P10)
+# DOMAIN CATALOG & DEFAULT WORKFLOW TEMPLATES (INDIVIDUALLY CUSTOMIZABLE)
 # ------------------------------------------------------------------------------
 
 SPORTS_POSITIONS = {
@@ -69,32 +69,49 @@ COACH_TONES = ["Supportive Youth Mentor", "Match-Day Tactician", "Structured Reh
 ACTIVE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]
 
 COACH_PROMPTS = [
-    {"id": "P01", "pillar": "Train", "plain_mode": "Full-Body Position Workout", "tag": "Conditioning", "title": "Position Full-Body Workout Plan", "temp": 0.30, "top_p": 0.88, "chart": "intensity", "instruction": "Build a 7-day position-specific strength, stamina, and agility plan matched to sport biomechanics and available gear."},
-    {"id": "P02", "pillar": "Safe Rehab", "plain_mode": "Multi-Injury Safe Recovery", "tag": "Recovery", "title": "Multi-Injury Safe Recovery Schedule", "temp": 0.25, "top_p": 0.85, "chart": "intensity", "instruction": "Build a pain-free 7-day recovery plan intersecting ALL active injuries so ZERO drills load any injured joint."},
-    {"id": "P03", "pillar": "Tactics IQ", "plain_mode": "Game Tactics & Scanning", "tag": "Tactics IQ", "title": "Positional Tactical Coaching & Skill Tips", "temp": 0.70, "top_p": 0.92, "chart": "intensity", "instruction": "Deliver 3 match-winning positional triggers, spatial scanning cues, and solo/partner drills."},
-    {"id": "P04", "pillar": "Fuel & Water", "plain_mode": "7-Day Athlete Meal Plan", "tag": "Fueling", "title": "7-Day Athlete Nutrition Guide", "temp": 0.65, "top_p": 0.92, "chart": "macros", "instruction": "Build an affordable 7-day youth meal guide honoring exact diet, calorie goal, and ZERO listed allergens."},
-    {"id": "P05", "pillar": "Safe Rehab", "plain_mode": "Dynamic Warm-Up & Cooldown", "tag": "Prep & Reset", "title": "Personalized Warm-Up & Cooldown", "temp": 0.30, "top_p": 0.88, "chart": "intensity", "instruction": "Create a timed 15-min dynamic warm-up and 10-min positional cooldown guarding high-load joints."},
-    {"id": "P06", "pillar": "Focus Prep", "plain_mode": "Tournament Focus Reset", "tag": "Mindset", "title": "Tournament Mental Focus Routine", "temp": 0.75, "top_p": 0.95, "chart": "intensity", "instruction": "Design night-before wind-down, pre-whistle breath reset, and 10-second mistake recovery routine."},
-    {"id": "P07", "pillar": "Fuel & Water", "plain_mode": "Heat & Match Hydration", "tag": "Hydration", "title": "Match Hydration & Electrolyte Plan", "temp": 0.40, "top_p": 0.90, "chart": "macros", "instruction": "Prescribe pre-match, halftime, and recovery fluid + whole-food electrolyte mix tuned to local heat."},
-    {"id": "P08", "pillar": "Focus Prep", "plain_mode": "90s Match Visualization", "tag": "Imagery", "title": "Pre-Match Sensory Visualization Script", "temp": 0.80, "top_p": 0.95, "chart": "intensity", "instruction": "Write an immersive 90-second first-person pre-match rehearsal anchoring 3 decisive plays."},
-    {"id": "P09", "pillar": "Tactics IQ", "plain_mode": "Split-Second Decision Drills", "tag": "Decisions", "title": "Positional Decision-Making Drills", "temp": 0.60, "top_p": 0.92, "chart": "intensity", "instruction": "Build 4 perception-action scanning and quick-decision drills runnable solo or with 1 partner."},
-    {"id": "P10", "pillar": "Train", "plain_mode": "Pain-Capped Mobility Flow", "tag": "Mobility", "title": "Post-Injury ROM & Mobility Progression", "temp": 0.25, "top_p": 0.85, "chart": "intensity", "instruction": "Outline controlled articular rotations and gentle range work strictly capped at <=2/10 pain."},
+    {"id": "P01", "pillar": "Strength & Mobility", "plain_mode": "Position Workout", "tag": "Conditioning", "title": "Position Full-Body Workout Plan", "temp": 0.30, "top_p": 0.88, "top_k": 40, "chart": "intensity", "instruction": "Build a 7-day position-specific strength, stamina, and agility plan matched to sport biomechanics and available gear."},
+    {"id": "P02", "pillar": "Safe Rehab", "plain_mode": "Multi-Injury Recovery", "tag": "Recovery", "title": "Multi-Injury Safe Recovery Schedule", "temp": 0.25, "top_p": 0.85, "top_k": 30, "chart": "intensity", "instruction": "Build a pain-free 7-day recovery plan intersecting ALL active injuries so ZERO drills load any injured joint."},
+    {"id": "P03", "pillar": "Tactics IQ", "plain_mode": "Game Tactics", "tag": "Tactics IQ", "title": "Positional Tactical Coaching & Skill Tips", "temp": 0.70, "top_p": 0.92, "top_k": 40, "chart": "intensity", "instruction": "Deliver 3 match-winning positional triggers, spatial scanning cues, and solo/partner drills."},
+    {"id": "P04", "pillar": "Meals & Hydration", "plain_mode": "7-Day Meal Plan", "tag": "Fueling", "title": "7-Day Athlete Nutrition Guide", "temp": 0.65, "top_p": 0.92, "top_k": 40, "chart": "macros", "instruction": "Build an affordable 7-day youth meal guide honoring exact diet, calorie goal, and ZERO listed allergens."},
+    {"id": "P05", "pillar": "Safe Rehab", "plain_mode": "Warm-Up & Cooldown", "tag": "Prep & Reset", "title": "Personalized Warm-Up & Cooldown", "temp": 0.30, "top_p": 0.88, "top_k": 35, "chart": "intensity", "instruction": "Create a timed 15-min dynamic warm-up and 10-min positional cooldown guarding high-load joints."},
+    {"id": "P06", "pillar": "Match Mindset", "plain_mode": "Tournament Focus", "tag": "Mindset", "title": "Tournament Mental Focus Routine", "temp": 0.75, "top_p": 0.95, "top_k": 40, "chart": "intensity", "instruction": "Design night-before wind-down, pre-whistle breath reset, and 10-second mistake recovery routine."},
+    {"id": "P07", "pillar": "Meals & Hydration", "plain_mode": "Heat Hydration Plan", "tag": "Hydration", "title": "Match Hydration & Electrolyte Plan", "temp": 0.40, "top_p": 0.90, "top_k": 35, "chart": "macros", "instruction": "Prescribe pre-match, halftime, and recovery fluid + whole-food electrolyte mix tuned to local heat."},
+    {"id": "P08", "pillar": "Match Mindset", "plain_mode": "90s Visualization", "tag": "Imagery", "title": "Pre-Match Sensory Visualization Script", "temp": 0.80, "top_p": 0.95, "top_k": 40, "chart": "intensity", "instruction": "Write an immersive 90-second first-person pre-match rehearsal anchoring 3 decisive plays."},
+    {"id": "P09", "pillar": "Tactics IQ", "plain_mode": "Decision Drills", "tag": "Decisions", "title": "Positional Decision-Making Drills", "temp": 0.60, "top_p": 0.92, "top_k": 40, "chart": "intensity", "instruction": "Build 4 perception-action scanning and quick-decision drills runnable solo or with 1 partner."},
+    {"id": "P10", "pillar": "Strength & Mobility", "plain_mode": "Mobility Flow", "tag": "Mobility", "title": "Post-Injury ROM & Mobility Progression", "temp": 0.25, "top_p": 0.85, "top_k": 30, "chart": "intensity", "instruction": "Outline controlled articular rotations and gentle range work strictly capped at <=2/10 pain."},
 ]
 
 PILLAR_DECK = [
-    {"key": "Train", "icon": "workout_3d.png", "sub": "Strength & Mobility", "prompt_ids": ["P01", "P10"]},
-    {"key": "Safe Rehab", "icon": "rehab_3d.png", "sub": "Injury Shield & Prep", "prompt_ids": ["P02", "P05"]},
-    {"key": "Tactics IQ", "icon": "tactics_3d.png", "sub": "Smart Game Moves", "prompt_ids": ["P03", "P09"]},
-    {"key": "Fuel & Water", "icon": "nutrition_3d.png", "sub": "Meals & Match Heat", "prompt_ids": ["P04", "P07"]},
-    {"key": "Focus Prep", "icon": "mindset_3d.png", "sub": "Calm & 90s Imagery", "prompt_ids": ["P06", "P08"]},
+    {"key": "Strength & Mobility", "icon": "workout_3d.png", "sub": "Conditioning & ROM"},
+    {"key": "Safe Rehab", "icon": "rehab_3d.png", "sub": "Injury Shield & Warmup"},
+    {"key": "Tactics IQ", "icon": "tactics_3d.png", "sub": "Position & Decisions"},
+    {"key": "Meals & Hydration", "icon": "nutrition_3d.png", "sub": "Nutrition & Heat"},
+    {"key": "Match Mindset", "icon": "mindset_3d.png", "sub": "Calm & 90s Imagery"},
 ]
 
 EVAL_PRESETS = {
-    "Cricket Fast Bowler (Brief Example)": {"name": "Aarav", "age": 17, "sport": "Cricket", "position": "Right-Arm Fast Bowler", "injuries": ["Knee Strain"], "pain_stage": PAIN_STAGES[2], "intensity": INTENSITIES[0], "style": TRAINING_STYLES[1], "resource": RESOURCE_TIERS[1], "diet": DIET_TYPES[1], "calories": CALORIE_GOALS[1], "allergies": [], "goal": GOALS_LIST[0], "prompt_id": "P02", "note": "Avoid high-impact lunges due to knee strain; prioritize low-impact conditioning and hamstring flexibility."},
-    "14yo Female Midfielder (Brief Example)": {"name": "Maya", "age": 14, "sport": "Football", "position": "Midfielder", "injuries": [], "pain_stage": PAIN_STAGES[0], "intensity": INTENSITIES[2], "style": TRAINING_STYLES[0], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[2], "calories": CALORIE_GOALS[1], "allergies": [], "goal": GOALS_LIST[1], "prompt_id": "P01", "note": "3-day school tournament; needs repeat stamina, match composure, and hydration pacing."},
-    "Jordan Multi-Injury (Stress Edge Case)": {"name": "Jordan", "age": 16, "sport": "Basketball", "position": "Point Guard", "injuries": ["Ankle Sprain", "Shoulder Impingement"], "pain_stage": PAIN_STAGES[1], "intensity": INTENSITIES[0], "style": TRAINING_STYLES[1], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[4], "calories": CALORIE_GOALS[0], "allergies": ["Dairy / Lactose", "Peanuts / Tree Nuts"], "goal": GOALS_LIST[0], "prompt_id": "P02", "note": "Simultaneous ankle sprain + shoulder impingement + strict dairy & peanut exclusion."},
-    "Kwame Goalkeeper (Position Contrast)": {"name": "Kwame", "age": 15, "sport": "Football", "position": "Goalkeeper", "injuries": ["Wrist / Finger Caution"], "pain_stage": PAIN_STAGES[3], "intensity": INTENSITIES[1], "style": TRAINING_STYLES[2], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[0], "calories": CALORIE_GOALS[2], "allergies": [], "goal": GOALS_LIST[4], "prompt_id": "P03", "note": "Lateral diving footwork and finger-safe distribution on grass pitch."},
+    "Cricket Fast Bowler (Knee Strain)": {"name": "Aarav", "age": 17, "sport": "Cricket", "position": "Right-Arm Fast Bowler", "injuries": ["Knee Strain"], "pain_stage": PAIN_STAGES[2], "intensity": INTENSITIES[0], "style": TRAINING_STYLES[1], "resource": RESOURCE_TIERS[1], "diet": DIET_TYPES[1], "calories": CALORIE_GOALS[1], "allergies": [], "goal": GOALS_LIST[0], "prompt_id": "P02", "note": "Avoid high-impact lunges due to knee strain."},
+    "Football Midfielder (Tournament Prep)": {"name": "Maya", "age": 14, "sport": "Football", "position": "Midfielder", "injuries": [], "pain_stage": PAIN_STAGES[0], "intensity": INTENSITIES[2], "style": TRAINING_STYLES[0], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[2], "calories": CALORIE_GOALS[1], "allergies": [], "goal": GOALS_LIST[1], "prompt_id": "P01", "note": "3-day school tournament; repeat stamina & hydration."},
+    "Jordan Multi-Injury (Ankle + Shoulder + Allergies)": {"name": "Jordan", "age": 16, "sport": "Basketball", "position": "Point Guard", "injuries": ["Ankle Sprain", "Shoulder Impingement"], "pain_stage": PAIN_STAGES[1], "intensity": INTENSITIES[0], "style": TRAINING_STYLES[1], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[4], "calories": CALORIE_GOALS[0], "allergies": ["Dairy / Lactose", "Peanuts / Tree Nuts"], "goal": GOALS_LIST[0], "prompt_id": "P02", "note": "Simultaneous ankle + shoulder shield with vegan allergy rules."},
+    "Football Goalkeeper (Wrist Caution)": {"name": "Kwame", "age": 15, "sport": "Football", "position": "Goalkeeper", "injuries": ["Wrist / Finger Caution"], "pain_stage": PAIN_STAGES[3], "intensity": INTENSITIES[1], "style": TRAINING_STYLES[2], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[0], "calories": CALORIE_GOALS[2], "allergies": [], "goal": GOALS_LIST[4], "prompt_id": "P03", "note": "Lateral diving footwork and finger-safe distribution."},
 }
+
+
+def get_active_workflows() -> list[dict]:
+    """Merges factory defaults P01-P10, user per-workflow customizations, and custom-created workflows."""
+    overrides = st.session_state.get("workflow_overrides", {})
+    customs = st.session_state.get("custom_workflows", [])
+    merged = [{**p, **overrides.get(p["id"], {})} for p in COACH_PROMPTS]
+    return merged + [dict(c) for c in customs]
+
+
+def reset_workflow_by_id(pid: str) -> None:
+    st.session_state.workflow_overrides.pop(pid, None)
+    st.session_state.custom_workflows = [c for c in st.session_state.custom_workflows if c["id"] != pid]
+    st.session_state.cust_rev = int(st.session_state.get("cust_rev", 0)) + 1
+    for k in list(st.session_state.keys()):
+        if k.startswith(("ed_lbl_", "ed_inst_", "ed_t_", "ed_p_", "ed_k_", "cust_pick_id_")):
+            st.session_state.pop(k, None)
 
 
 def build_offline_benchmark(prompt_cfg: dict, athlete: dict) -> dict:
@@ -106,62 +123,62 @@ def build_offline_benchmark(prompt_cfg: dict, athlete: dict) -> dict:
     has_inj = bool(injs) or "Acute" in athlete.get("pain_stage", "")
     low_inj = any(k in " ".join(injs).lower() for k in ("ankle", "knee", "shin", "hamstring", "back"))
     up_inj = any(k in " ".join(injs).lower() for k in ("shoulder", "wrist"))
-    is_macro = prompt_cfg["chart"] == "macros"
+    is_macro = prompt_cfg.get("chart") == "macros"
 
     avoids = []
     if low_inj:
-        avoids.append(f"ZERO jumps, hops, skipping, sprinting, or sudden cuts protecting {inj_txt}")
+        avoids.append(f"No jumps, hops, sprinting, or sudden cuts ({inj_txt})")
     if up_inj:
-        avoids.append("ZERO overhead presses, explosive pushes, or heavy hand/arm loads")
+        avoids.append("No overhead presses, explosive pushes, or heavy hand loads")
     if not avoids and has_inj:
-        avoids.append(f"Exclude all ballistic or impact loading stressing {inj_txt}")
+        avoids.append(f"No ballistic or impact loading ({inj_txt})")
     if not avoids:
-        avoids.extend(["Avoid cold static stretching before sprint readiness", "Skip energy drinks or excess caffeine before youth matches"])
-    avoids.append("Never attempt max 1RM heavy adult lifts during youth growth stages")
+        avoids.extend(["Skip cold static holds before sprint speed", "No energy drinks or excess caffeine"])
+    avoids.append("No max 1RM adult lifts")
     if athlete["allergies"]:
-        avoids.append(f"Strict kitchen rule: zero {alg_txt} across all meals and snacks")
+        avoids.append(f"Zero {alg_txt}")
 
     if has_inj:
         warmup = [
-            "4 min seated diaphragm breathing (4s in / 6s out) to lower protective tension",
+            "4 min seated diaphragm breathing (4s in / 6s out)",
             "Pain-free neck, finger, and uninjured-side posture sweeps",
-            "Slow non-weight-bearing joint glide strictly <=1/10 discomfort" if low_inj else "Sub-shoulder supported pendulum swings (2 x 20s)",
+            "Gentle non-weight-bearing glide <=1/10 discomfort" if low_inj else "Sub-shoulder supported pendulum swings (2 x 20s)",
         ]
         drills = [
             f"Seated {sport} Film & Vision Scan (~8 min · Safe) — Trains {pos} read speed with zero joint load",
-            "Iso-Hold Posture Reset on Chair/Floor (~6 min · Safe) — Protects both ankle and shoulder without impact" if (low_inj and up_inj) else f"Pain-Free Supported Iso-Hold for {pos} (~8 min · Safe) — Maintains muscle readiness safely",
-            f"Seated Shadow {sport} Decision Mechanics (~10 min · Light) — Sharpens timing well below pain limits",
-            "Paced Nasal Recovery & Range Flush (~6 min · Rest) — Eases stiffness safely",
+            "Chair/Floor Iso-Hold Posture Reset (~6 min · Safe) — Protects both ankle and shoulder safely" if (low_inj and up_inj) else f"Supported Iso-Hold for {pos} (~8 min · Safe) — Maintains muscle readiness pain-free",
+            f"Seated Shadow {sport} Decision Flow (~10 min · Light) — Refines timing below pain limits",
+            "Nasal Recovery & Controlled Range Flush (~6 min · Rest) — Eases stiffness smoothly",
         ]
         sat_row = {"Day": "Sat", "Session": f"Zero-Impact {sport} Video Tactics & Film", "Focus": "Match IQ", "Safety Note": f"Rest {inj_txt}"}
-        pos_why = f"Calibrated for {pos} reads in {sport} while strictly shielding {inj_txt} ({athlete['pain_stage']}) with zero impact."
-        swap = "Needs only a flat chair, folded towel, and grass/room space — zero gym or pool required."
+        pos_why = f"Calibrated for {pos} decisions in {sport} while isolating {inj_txt} ({athlete['pain_stage']}) with zero impact."
+        swap = "Needs only a flat chair, folded towel, and level floor or grass."
     else:
-        warmup = [f"5 min light jog + rhythmic mobility for {pos} ({sport})", "Ankle, hip & thoracic circles (2 x 8 each)", "Split-stance balance sticks (2 x 10s)"]
+        warmup = [f"5 min easy jog + rhythm prep for {pos} ({sport})", "Ankle, hip & thoracic mobility circles (2 x 8)", "Split-stance balance sticks (2 x 10s)"]
         drills = [
             f"{prompt_cfg['plain_mode']} Primary Block (~12 min · Core) — Builds {pos} repeat match stamina cleanly",
-            "Single-Leg Deceleration & Landing Control (~8 min · Shield) — Guards knee & ankle on sharp turns",
-            f"Tempo {sport} Scanning & Pass Trigger (~10 min · IQ) — Speeds up match decisions under light fatigue",
-            "Anti-Rotation Core + Posture Hold (~6 min · Power) — Transfers clean speed into tackles and sprints",
+            "Single-Leg Deceleration Control (~8 min · Shield) — Guards knee & ankle on turns",
+            f"Tempo {sport} Scanning & Pass Trigger (~10 min · IQ) — Speeds game decisions under light fatigue",
+            "Anti-Rotation Core + Posture Hold (~6 min · Power) — Locks clean speed transfer",
         ]
         sat_row = {"Day": "Sat", "Session": f"{sport} Scrimmage / Match Load", "Focus": "Peak Game", "Safety Note": "Hydrate 400ml early"}
-        pos_why = f"Matches {pos} burst and deceleration patterns in {sport} without overloading youth growth plates."
-        swap = "Works on any open turf or courtyard using two shoes/bottles as cones and a towel."
+        pos_why = f"Matches {pos} acceleration and deceleration patterns in {sport} without overloading youth growth plates."
+        swap = "Run on any grass pitch or courtyard using two shoes/bottles as cones and a towel."
 
-    fuel_rule = f", strictly excluding {alg_txt}" if athlete["allergies"] else ", allergen-free youth balance"
+    fuel_rule = f", excluding {alg_txt}" if athlete["allergies"] else ", allergen-free youth balance"
     return {
-        "summary": f"{prompt_cfg['plain_mode']} built for {athlete['name'] or 'Athlete'} ({sport} · {pos}) using {athlete['resource']}.",
+        "summary": f"{prompt_cfg['plain_mode']} for {athlete['name'] or 'Athlete'} ({sport} · {pos}) using {athlete['resource']}.",
         "position_fit_why": pos_why,
         "grassroots_fallback": swap,
         "avoid_movements": avoids,
         "warmup": warmup,
         "main_drills": drills,
-        "cooldown_fuel": ["3 min calm nasal walk + gentle stretch", "450 ml cool water + pinch of salt & lemon", f"{athlete['diet']} recovery plate ({athlete['calories']}{fuel_rule})"],
+        "cooldown_fuel": ["3 min calm nasal walk + stretch", "450 ml cool water + pinch of salt & lemon", f"{athlete['diet']} recovery plate ({athlete['calories']}{fuel_rule})"],
         "weekly_plan": [
             {"Day": "Mon", "Session": f"{pos} {'Safe Reset' if has_inj else 'Core Block'}", "Focus": prompt_cfg["tag"], "Safety Note": "Pain <= 1/10 cap" if has_inj else "Clean form"},
             {"Day": "Tue", "Session": "Gentle Mobility & Joint Care", "Focus": "Mobility", "Safety Note": f"Protect: {inj_txt}"},
             {"Day": "Wed", "Session": "Tactical Scanning & Decision IQ", "Focus": "Match IQ", "Safety Note": "Zero strain"},
-            {"Day": "Thu", "Session": "Restorative Walk & Hydration Reset" if has_inj else "Easy Aerobic Flush Walk/Cycle", "Focus": "Recovery", "Safety Note": "Steady breath"},
+            {"Day": "Thu", "Session": "Restorative Walk & Hydration Reset" if has_inj else "Easy Aerobic Flush Walk", "Focus": "Recovery", "Safety Note": "Steady breath"},
             {"Day": "Fri", "Session": "Pre-Match Calm & Focus Cueing", "Focus": "Mindset", "Safety Note": "90s full rest"},
             sat_row,
             {"Day": "Sun", "Session": "Rest Day, Sleep & Meal Prep", "Focus": "Full Rest", "Safety Note": "8.5h youth sleep"},
@@ -171,7 +188,7 @@ def build_offline_benchmark(prompt_cfg: dict, athlete: dict) -> dict:
             if is_macro else
             [{"label": "Mon", "value": 3 if has_inj else 6}, {"label": "Tue", "value": 2 if has_inj else 4}, {"label": "Wed", "value": 3 if has_inj else 7}, {"label": "Thu", "value": 2 if has_inj else 3}, {"label": "Fri", "value": 3 if has_inj else 5}, {"label": "Sat", "value": 2 if has_inj else 8}, {"label": "Sun", "value": 1 if has_inj else 2}]
         ),
-        "safety_note": "Stop immediately if sharp joint pain hits >=3/10 and check with a coach or physiotherapist.",
+        "safety_note": "Stop immediately if sharp joint pain reaches >=3/10 and check with a coach or physiotherapist.",
     }
 
 
@@ -179,9 +196,12 @@ DEFAULTS = {
     "onboarded": False,
     "dark_theme": False,
     "athlete": {"name": "", "age": 15, "sport": "Football", "position": "Midfielder", "injuries": [], "pain_stage": PAIN_STAGES[0], "intensity": INTENSITIES[1], "style": TRAINING_STYLES[0], "resource": RESOURCE_TIERS[0], "diet": DIET_TYPES[0], "calories": CALORIE_GOALS[1], "allergies": [], "goal": GOALS_LIST[0], "tone": COACH_TONES[0]},
-    "active_pillar": "Train",
+    "active_pillar": "Strength & Mobility",
     "selected_prompt_id": "P01",
     "custom_note_input": "",
+    "workflow_overrides": {},
+    "custom_workflows": [],
+    "cust_rev": 0,
     "run_logs": [],
     "last_result": None,
     "last_compiled_prompt": "",
@@ -200,27 +220,23 @@ for _k, _v in DEFAULTS.items():
         st.session_state[_k] = _v.copy() if isinstance(_v, (dict, list)) else _v
 
 
-def apply_eval_preset(key: str):
-    p = EVAL_PRESETS[key]
-    st.session_state.athlete.update({k: list(p[k]) if isinstance(p[k], list) else p[k] for k in ("name", "age", "sport", "position", "injuries", "pain_stage", "intensity", "style", "resource", "diet", "calories", "allergies", "goal")})
-    st.session_state.selected_prompt_id = p["prompt_id"]
-    st.session_state.active_pillar = next((c["pillar"] for c in COACH_PROMPTS if c["id"] == p["prompt_id"]), "Train")
-    st.session_state.custom_note_input = p["note"]
-    cfg = next(c for c in COACH_PROMPTS if c["id"] == p["prompt_id"])
-    st.session_state.last_result = build_offline_benchmark(cfg, st.session_state.athlete)
-    st.session_state.last_meta = {"model": "Sample Playbook", "prompt_cfg": cfg, "raw_text": json.dumps(st.session_state.last_result, indent=2)}
-    st.session_state.completed_drills = []
-
-
 if st.session_state.get("_pending_eval_preset"):
     _pk = st.session_state.pop("_pending_eval_preset")
     if _pk in EVAL_PRESETS:
-        apply_eval_preset(_pk)
-        st.session_state.toast_msg = f"Loaded {_pk} directly into Today's Training!"
+        _p = EVAL_PRESETS[_pk]
+        st.session_state.athlete.update({k: list(_p[k]) if isinstance(_p[k], list) else _p[k] for k in ("name", "age", "sport", "position", "injuries", "pain_stage", "intensity", "style", "resource", "diet", "calories", "allergies", "goal")})
+        st.session_state.selected_prompt_id = _p["prompt_id"]
+        _wf = next((w for w in get_active_workflows() if w["id"] == _p["prompt_id"]), get_active_workflows()[0])
+        st.session_state.active_pillar = _wf["pillar"]
+        st.session_state.custom_note_input = _p["note"]
+        st.session_state.last_result = build_offline_benchmark(_wf, st.session_state.athlete)
+        st.session_state.last_meta = {"model": "Starter Session", "prompt_cfg": _wf, "raw_text": json.dumps(st.session_state.last_result, indent=2)}
+        st.session_state.completed_drills = []
+        st.session_state.toast_msg = f"Switched profile to {_pk}."
 
 
 # ------------------------------------------------------------------------------
-# CACHED MEDIA LOADERS (@st.cache_data)
+# CACHED ASSET LOADERS (@st.cache_data)
 # ------------------------------------------------------------------------------
 
 
@@ -284,12 +300,12 @@ def load_mascot_media_html() -> tuple[str, str]:
 
 
 # ------------------------------------------------------------------------------
-# THEME-SAFE CSS (LIGHT-FORCED WELCOME + LIGHT/DARK STUDIO PARITY + SYNC)
+# EDITORIAL ZERO-BOX-SLOP CSS (LIGHT & DARK PARITY, NO LEFT STRIPE LINES)
 # ------------------------------------------------------------------------------
 
 
 def get_welcome_css(backdrop_uri: str) -> str:
-    # Strictly avoid pure hex black so Welcome stays crisp Sky + Sage + Cream under OS dark mode
+    # Avoid pure hex black; keep crisp Sky + Sage + Cream readability under dark OS defaults
     bg_rule = (
         f"background: linear-gradient(180deg, rgba(123,196,246,0.18) 0%, rgba(123,196,246,0.06) 55%, rgba(247,231,190,0.22) 100%), url('{backdrop_uri}') center bottom / cover no-repeat, #7BC4F6 !important;"
         if backdrop_uri else "background: linear-gradient(155deg, #7BC4F6 0%, #98D6FA 60%, #CBEAFB 100%) !important;"
@@ -301,29 +317,29 @@ def get_welcome_css(backdrop_uri: str) -> str:
       [data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="collapsedControl"] {{ display: none !important; }}
       [data-testid="stMain"] .block-container {{ max-width: 1180px !important; padding-top: 3.9rem !important; padding-bottom: 1rem !important; }}
       .di-notch-host {{ position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; justify-content: center; max-width: 96vw; }}
-      .di-notch {{ position: relative; display: inline-flex; align-items: center; gap: 10px; background: #f7e7be; color: #103A4A; padding: 0.55rem 1.35rem 0.65rem 1.2rem; border-radius: 0 0 26px 26px; white-space: nowrap; box-shadow: 0 12px 30px rgba(190, 30, 30, 0.22), inset 0 -2px 0 rgba(217, 45, 32, 0.22); }}
+      .di-notch {{ position: relative; display: inline-flex; align-items: center; gap: 10px; background: #f7e7be; color: #103A4A; padding: 0.55rem 1.35rem 0.65rem 1.2rem; border-radius: 0 0 26px 26px; white-space: nowrap; box-shadow: 0 10px 26px rgba(16, 58, 74, 0.16); }}
       .di-notch::before, .di-notch::after {{ content: ""; position: absolute; top: 0; width: 20px; height: 20px; pointer-events: none; }}
       .di-notch::before {{ left: -20px; background: radial-gradient(circle at 0 20px, transparent 20px, #f7e7be 20.5px); }}
       .di-notch::after {{ right: -20px; background: radial-gradient(circle at 20px 20px, transparent 20px, #f7e7be 20.5px); }}
       .di-cam {{ display: inline-flex; align-items: center; background: #102530; padding: 0.24rem 0.45rem; border-radius: 99px; }}
       .di-dot {{ width: 7px; height: 7px; border-radius: 50%; background: #5DA698; animation: diPulse 2.1s infinite; }}
       .di-title {{ font-weight: 900; font-size: clamp(0.9rem, 3.6vw, 1.04rem); letter-spacing: -0.3px; color: #103A4A; white-space: nowrap; }}
-      .di-extra {{ font-size: 0.78rem; font-weight: 800; color: #D92D20; white-space: nowrap; }}
+      .di-extra {{ font-size: 0.78rem; font-weight: 800; color: #B91C1C; white-space: nowrap; }}
       @keyframes diPulse {{ 0%,100%{{opacity:1;}} 50%{{opacity:0.5;}} }}
-      .st-key-welcome_card {{ background: rgba(93, 166, 152, 0.93) !important; backdrop-filter: blur(18px) !important; border-radius: 26px !important; padding: 1.2rem 1.35rem !important; border: 1.5px solid rgba(255, 253, 247, 0.6) !important; box-shadow: 0 24px 48px rgba(190, 30, 30, 0.22) !important; }}
+      .st-key-welcome_card {{ background: rgba(93, 166, 152, 0.94) !important; backdrop-filter: blur(18px) !important; border-radius: 26px !important; padding: 1.25rem 1.35rem !important; border: 1.5px solid rgba(255, 253, 247, 0.6) !important; box-shadow: 0 22px 44px rgba(16, 58, 74, 0.18) !important; }}
       .st-key-welcome_card label, .st-key-welcome_card label p {{ color: #FFFDF7 !important; font-weight: 700 !important; font-size: 0.85rem !important; }}
       .st-key-welcome_card [data-testid="stTextInputRootElement"],
       .st-key-welcome_card [data-testid="stSelectbox"] .react-aria-ComboBox [role="group"],
       .st-key-welcome_card [data-baseweb="input"], .st-key-welcome_card [data-baseweb="base-input"],
-      .st-key-welcome_card [data-baseweb="select"] > div {{ background: #f7e7be !important; background-color: #f7e7be !important; border: 1.5px solid rgba(217, 45, 32, 0.25) !important; border-radius: 14px !important; }}
+      .st-key-welcome_card [data-baseweb="select"] > div {{ background: #f7e7be !important; background-color: #f7e7be !important; border: 1px solid rgba(16, 58, 74, 0.16) !important; border-radius: 14px !important; }}
       .st-key-welcome_card input, .st-key-welcome_card [data-testid="stSelectbox"] *, .st-key-welcome_card [data-baseweb="select"] * {{ color: #103A4A !important; -webkit-text-fill-color: #103A4A !important; font-weight: 600 !important; background: transparent !important; opacity: 1 !important; }}
       div[data-baseweb="popover"], div[data-baseweb="popover"] ul {{ background: #FFFDF7 !important; color: #103A4A !important; }}
-      .st-key-welcome_continue_btn button {{ background: #f7e7be !important; background-color: #f7e7be !important; color: #103A4A !important; border: 2px solid #D92D20 !important; border-radius: 99px !important; font-weight: 800 !important; padding: 0.62rem 1.4rem !important; box-shadow: 0 10px 24px rgba(190, 30, 30, 0.24) !important; }}
+      .st-key-welcome_continue_btn button {{ background: #f7e7be !important; background-color: #f7e7be !important; color: #103A4A !important; border: 2px solid #D92D20 !important; border-radius: 99px !important; font-weight: 800 !important; padding: 0.62rem 1.4rem !important; box-shadow: 0 10px 24px rgba(190, 30, 30, 0.18) !important; }}
       .st-key-welcome_continue_btn button * {{ color: #103A4A !important; -webkit-text-fill-color: #103A4A !important; }}
-      .coach-bubble {{ background: rgba(247, 231, 190, 0.96); color: #103A4A; border-radius: 14px; padding: 0.55rem 0.85rem; font-size: 0.82rem; font-weight: 700; border-left: 4px solid #D92D20; margin: 0.35rem 0 0.55rem 0; }}
+      .ready-status-pill {{ display: block; background: rgba(247, 231, 190, 0.96); color: #103A4A; border-radius: 12px; padding: 0.55rem 0.85rem; font-size: 0.82rem; font-weight: 700; margin: 0.35rem 0 0.55rem 0; }}
       .mascot-stage {{ position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 465px; }}
-      .coach-spotlight-ring {{ position: absolute; bottom: 8px; width: 320px; height: 72px; border-radius: 50%; border: 2px dashed rgba(217, 45, 32, 0.35); background: radial-gradient(ellipse, rgba(217, 45, 32, 0.24), transparent 76%); }}
-      .mascot-cutout {{ position: relative; z-index: 3; height: clamp(410px, 64vh, 530px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 20px 30px rgba(185, 28, 28, 0.26)); }}
+      .coach-spotlight-ring {{ position: absolute; bottom: 8px; width: 320px; height: 72px; border-radius: 50%; border: 2px dashed rgba(217, 45, 32, 0.34); background: radial-gradient(ellipse, rgba(217, 45, 32, 0.22), transparent 76%); }}
+      .mascot-cutout {{ position: relative; z-index: 3; height: clamp(410px, 64vh, 530px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 20px 30px rgba(16, 58, 74, 0.22)); }}
       @media (max-width: 520px) {{ .di-extra {{ display: none !important; }} [data-testid="stMain"] .block-container {{ padding-top: 3.5rem !important; }} .mascot-stage {{ min-height: 280px; }} .mascot-cutout {{ height: 280px; }} }}
     </style>
     """
@@ -331,9 +347,9 @@ def get_welcome_css(backdrop_uri: str) -> str:
 
 def get_theme_tokens(dark: bool) -> dict:
     return (
-        {"bg": "#0B0E12", "surface": "#131820", "soft": "#1B222D", "ink": "#F5F2EB", "muted": "#9CAAB8", "accent": "#EF4444", "blue": "#7BC4F6", "green": "#5DA698", "border": "rgba(255,255,255,0.14)", "danger_bg": "rgba(239,68,68,0.11)", "track": "#283240"}
+        {"bg": "#0B0E12", "surface": "#131820", "soft": "#1A212B", "ink": "#F4F1EA", "muted": "#9CAAB8", "accent": "#EF4444", "blue": "#7BC4F6", "green": "#5DA698", "border": "rgba(255,255,255,0.12)", "danger_bg": "rgba(239,68,68,0.12)", "track": "#283240"}
         if dark else
-        {"bg": "#FBF7EC", "surface": "#FFFFFF", "soft": "#F4ECD6", "ink": "#102A36", "muted": "#4B6572", "accent": "#D92D20", "blue": "#0369A1", "green": "#2E7D6F", "border": "rgba(16,42,54,0.12)", "danger_bg": "rgba(217,45,32,0.08)", "track": "#CBD5E1"}
+        {"bg": "#FCF9F2", "surface": "#FFFFFF", "soft": "#F3EBDA", "ink": "#102A36", "muted": "#4B6572", "accent": "#D92D20", "blue": "#0369A1", "green": "#2E7D6F", "border": "rgba(16,42,54,0.11)", "danger_bg": "rgba(217,45,32,0.08)", "track": "#CBD5E1"}
     )
 
 
@@ -345,48 +361,58 @@ def get_dashboard_css(dark: bool) -> str:
       :root, [data-testid="stAppViewContainer"], [data-testid="stApp"] {{ color-scheme: {cs}; }}
       [data-testid="stAppViewContainer"], [data-testid="stApp"], [data-testid="stMain"] {{ background-color: {T['bg']} !important; color: {T['ink']} !important; }}
       [data-testid="stSidebar"] {{ background: {T['surface']} !important; border-right: 1px solid {T['border']} !important; }}
-      [data-testid="stMain"] .block-container {{ max-width: 1240px !important; padding-top: 3.45rem !important; }}
+      [data-testid="stMain"] .block-container {{ max-width: 1180px !important; padding-top: 3.35rem !important; }}
       [data-testid="stMain"] p, [data-testid="stMain"] span, [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] label, [data-testid="stSidebar"] * {{ color: {T['ink']} !important; }}
       [data-testid="stHeader"] {{ background: {T['bg']}EC !important; backdrop-filter: blur(8px); border-bottom: 1px solid {T['border']}; }}
       [data-testid="stHeader"] [data-testid="stAppDeployButton"] span, [data-testid="stHeader"] button {{ color: {T['ink']} !important; }}
       [data-testid="stExpandSidebarButton"], [data-testid="collapsedControl"] button {{ background: {T['surface']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 8px !important; }}
-      [data-testid="stExpandSidebarButton"] *, [data-testid="stExpandSidebarButton"] svg {{ color: {T['ink']} !important; fill: currentColor !important; stroke: currentColor !important; }}
+      [data-testid="stExpandSidebarButton"] svg {{ color: {T['ink']} !important; fill: currentColor !important; stroke: currentColor !important; }}
       div[data-baseweb="popover"], div[data-baseweb="popover"] ul {{ background: {T['surface']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; }}
       [data-testid="stBaseButton-primary"], button[kind="primary"] {{ background: {T['accent']} !important; border: none !important; border-radius: 10px !important; }}
       [data-testid="stBaseButton-primary"] *, button[kind="primary"] * {{ color: #FFFDF7 !important; -webkit-text-fill-color: #FFFDF7 !important; font-weight: 700 !important; }}
-      [data-testid="stBaseButton-secondary"], button[kind="secondary"], [data-testid="stDownloadButton"] button {{ background: {T['surface']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 10px !important; }}
+      [data-testid="stBaseButton-secondary"], button[kind="secondary"], [data-testid="stDownloadButton"] button,
+      [data-testid="stApp"] [data-testid="stButtonGroup"] button,
+      [data-testid="stApp"] button[kind="pills"],
+      [data-testid="stApp"] button[kind="segmented_control"] {{ background: {T['soft']} !important; background-color: {T['soft']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; }}
+      [data-testid="stApp"] [data-testid="stButtonGroup"] button *,
+      [data-testid="stApp"] button[kind="pills"] *,
+      [data-testid="stApp"] button[kind="segmented_control"] * {{ color: {T['ink']} !important; -webkit-text-fill-color: {T['ink']} !important; }}
+      [data-testid="stApp"] [data-testid="stButtonGroup"] button[aria-checked="true"],
+      [data-testid="stApp"] [data-testid="stButtonGroup"] button[aria-pressed="true"],
+      [data-testid="stApp"] button[kind="pillsActive"],
+      [data-testid="stApp"] button[kind="segmented_controlActive"] {{ background: {T['danger_bg']} !important; background-color: {T['danger_bg']} !important; border-color: {T['accent']} !important; color: {T['ink']} !important; }}
+      [data-testid="stApp"] button[kind="pillsActive"] *,
+      [data-testid="stApp"] button[kind="segmented_controlActive"] * {{ color: {T['ink']} !important; -webkit-text-fill-color: {T['ink']} !important; font-weight: 700 !important; }}
       [data-testid="stBaseButton-secondary"] *, button[kind="secondary"] * {{ color: {T['ink']} !important; -webkit-text-fill-color: {T['ink']} !important; }}
-      [data-testid="stExpander"], [data-testid="stMetric"], [role="dialog"] {{ background: {T['surface']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 12px !important; }}
-      [data-testid="stAlert"] {{ background: {T['soft']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-left: 4px solid {T['green']} !important; border-radius: 10px !important; }}
-      [data-testid="stExpander"] summary, [data-testid="stExpander"] details > summary {{ background: {T['soft']} !important; color: {T['ink']} !important; border-radius: 10px !important; }}
-      [data-testid="stAlert"] *, [data-testid="stExpander"] summary * {{ background: transparent !important; color: {T['ink']} !important; }}
+      [data-testid="stAlert"] {{ background: {T['soft']} !important; color: {T['ink']} !important; border: none !important; border-radius: 12px !important; }}
+      [data-testid="stAlert"] * {{ background: transparent !important; color: {T['ink']} !important; }}
+      [data-testid="stExpander"], [role="dialog"] {{ background: {T['surface']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 12px !important; }}
       [data-testid="stCode"], [data-testid="stCodeBlock"] {{ background: {T['soft']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 10px !important; }}
-      [data-testid="stCode"] pre, [data-testid="stCode"] code {{ background: transparent !important; color: {T['ink']} !important; border: none !important; margin: 0 !important; white-space: pre-wrap !important; word-break: break-word !important; }}
-      [data-testid="stCode"] pre *, [data-testid="stCode"] code span {{ color: {T['ink']} !important; background: transparent !important; }}
+      [data-testid="stCode"] pre, [data-testid="stCode"] code {{ background: transparent !important; color: {T['ink']} !important; border: none !important; white-space: pre-wrap !important; word-break: break-word !important; }}
       [data-testid="stSelectbox"] .react-aria-ComboBox [role="group"], [data-testid="stSelectbox"] [data-baseweb="select"] > div, [data-testid="stTextInputRootElement"], [data-testid="stTextArea"] [data-baseweb="textarea"], [data-testid="stTextArea"] textarea, [data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"] {{ background: {T['surface']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 10px !important; }}
       [data-testid="stSelectbox"] *, [data-testid="stTextInputRootElement"] input, [data-testid="stTextArea"] textarea {{ color: {T['ink']} !important; -webkit-text-fill-color: {T['ink']} !important; opacity: 1 !important; }}
-      [data-testid="stElementToolbar"], [data-testid="stElementToolbar"] > div, [data-testid="stElementToolbarButton"], [data-testid="stElementToolbar"] button, .vega-embed summary {{ background: {T['surface']} !important; background-color: {T['surface']} !important; color: {T['ink']} !important; border-color: {T['border']} !important; }}
-      [data-testid="stElementToolbar"] svg, .vega-embed summary svg {{ fill: {T['ink']} !important; stroke: {T['ink']} !important; color: {T['ink']} !important; }}
       [data-testid="stToggle"], [data-testid="stToggle"] label, [data-testid="stToggle"] [data-testid="stWidgetLabel"], [data-testid="stToggle"] [data-testid="stMarkdownContainer"] {{ background: transparent !important; border: none !important; }}
       [data-testid="stToggle"] [data-baseweb="switch"] > div:first-child {{ background-color: {T['track']} !important; border: 1.5px solid {T['muted']} !important; }}
       [data-testid="stToggle"] label:has(input:checked) [data-baseweb="switch"] > div:first-child {{ background-color: {T['accent']} !important; border-color: {T['accent']} !important; }}
+      [data-testid="stElementToolbar"], [data-testid="stElementToolbar"] > div, [data-testid="stElementToolbarButton"], [data-testid="stElementToolbar"] button, .vega-embed summary {{ background: {T['surface']} !important; background-color: {T['surface']} !important; color: {T['ink']} !important; border-color: {T['border']} !important; }}
+      [data-testid="stElementToolbar"] svg, .vega-embed summary svg {{ fill: {T['ink']} !important; stroke: {T['ink']} !important; color: {T['ink']} !important; }}
       [data-testid="stCheckbox"] label[data-rac] > div:first-child, [data-testid="stCheckbox"] label[data-rac] > div:first-child::before, [data-testid="stCheckbox"] label[data-rac] > div:first-child::after, [data-baseweb="checkbox"] > span:first-of-type {{ background: {T['surface']} !important; border: 1.5px solid {T['muted']} !important; box-shadow: none !important; }}
       [data-testid="stCheckbox"][data-selected="true"] label[data-rac] > div:first-child, [data-testid="stCheckbox"] label[data-selected="true"] > div:first-child, [data-baseweb="checkbox"]:has(input:checked) > span:first-of-type {{ background: {T['accent']} !important; border-color: {T['accent']} !important; }}
       [data-testid="stRadio"] label[data-testid="stRadioOption"] > div > div:first-child, [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child {{ background-color: {T['surface']} !important; border: 1.8px solid {T['accent']} !important; }}
       [data-testid="stRadio"] label[data-testid="stRadioOption"] > div > div:first-child > div, [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child > div {{ background-color: transparent !important; }}
       [data-testid="stRadio"] label[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child > div, [data-testid="stRadio"] label:has(input:checked) [data-baseweb="radio"] > div:first-child > div {{ background-color: {T['accent']} !important; }}
-      [data-testid="stTabs"] [role="tablist"] {{ flex-wrap: wrap; gap: 6px; }}
-      [data-testid="stTabs"] [role="tablist"] button {{ background: transparent !important; color: {T['ink']} !important; font-weight: 700 !important; }}
-      .cb-card {{ background: {T['surface']}; border: 1px solid {T['border']}; border-radius: 14px; padding: 0.9rem 1.05rem; margin-bottom: 0.65rem; }}
-      .cb-avoid {{ background: {T['danger_bg']}; border: 1px solid rgba(239,68,68,0.36); border-radius: 12px; padding: 0.85rem 1.05rem; margin: 0.5rem 0 0.7rem 0; }}
-      .cb-drill {{ display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 12px; background: {T['surface']}; border: 1px solid {T['border']}; border-radius: 12px; padding: 0.78rem 0.95rem; margin-bottom: 0.48rem; }}
-      .cb-why {{ background: {T['soft']}; border-radius: 10px; padding: 0.52rem 0.78rem; font-size: 0.85rem; }}
-      .cb-tag {{ display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; background: {T['soft']}; border: 1px solid {T['border']}; margin-right: 6px; }}
-      .cb-xp {{ display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; background: rgba(93,166,152,0.18); color: {T['green']} !important; border: 1px solid {T['green']}; }}
-      .cb-kicker {{ font-size: 0.71rem; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: {T['accent']} !important; }}
-      .cb-tbl {{ width: 100%; border-collapse: collapse; font-size: 0.84rem; }}
-      .cb-tbl th, .cb-tbl td {{ padding: 0.48rem 0.6rem; border-bottom: 1px solid {T['border']}; text-align: left; vertical-align: top; }}
-      @media (max-width: 820px) {{ [data-testid="stMain"] .block-container {{ padding-top: 3.3rem !important; }} .cb-drill {{ grid-template-columns: 1fr !important; }} }}
+      [data-testid="stTabs"] [role="tablist"] {{ flex-wrap: wrap; gap: 10px; border-bottom: none !important; margin-bottom: 0.75rem; }}
+      [data-testid="stTabs"] button[role="tab"], [data-testid="stTabs"] button[data-baseweb="tab"] {{ background: {T['soft']} !important; background-color: {T['soft']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 99px !important; padding: 0.42rem 1.05rem !important; font-weight: 700 !important; }}
+      [data-testid="stTabs"] button[role="tab"][aria-selected="true"], [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {{ background: {T['accent']} !important; background-color: {T['accent']} !important; color: #FFFDF7 !important; border-color: {T['accent']} !important; }}
+      [data-testid="stTabs"] button[role="tab"][aria-selected="true"] *, [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] * {{ color: #FFFDF7 !important; -webkit-text-fill-color: #FFFDF7 !important; }}
+      [data-testid="stTabs"] [data-baseweb="tab-highlight"] {{ display: none !important; }}
+      .ed-sec {{ border-top: 1px solid {T['border']}; padding-top: 0.9rem; margin-top: 0.9rem; }}
+      .ed-pill {{ display: inline-block; padding: 3px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; background: {T['soft']}; margin: 2px 6px 2px 0; }}
+      .ed-shield-pill {{ display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; background: {T['danger_bg']}; color: {T['accent']} !important; margin: 2px 6px 2px 0; }}
+      .ed-xp {{ display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; background: rgba(93,166,152,0.18); color: {T['green']} !important; }}
+      .ed-tbl {{ width: 100%; border-collapse: collapse; font-size: 0.85rem; }}
+      .ed-tbl th, .ed-tbl td {{ padding: 0.5rem 0.45rem; border-bottom: 1px solid {T['border']}; text-align: left; vertical-align: top; }}
+      @media (max-width: 820px) {{ [data-testid="stMain"] .block-container {{ padding-top: 3.2rem !important; }} }}
     </style>
     """
 
@@ -415,7 +441,7 @@ def inject_sa_menu_sync():
 
 
 # ------------------------------------------------------------------------------
-# BACKEND ENGINE: OPEN-METEO HYDRATION, GOOGLE-GENAI 429/503 RETRY & CHARTS
+# BACKEND ENGINE: OPEN-METEO WEATHER, GOOGLE-GENAI 429/503 RETRY & CHARTS
 # ------------------------------------------------------------------------------
 
 
@@ -437,7 +463,7 @@ def fetch_weather_open_meteo(city: str) -> dict | None:
 
 
 def resolve_api_key() -> str:
-    # Store live keys strictly in gitignored .streamlit/secrets.toml or Streamlit Cloud Secrets.
+    # Keep private API keys strictly in gitignored .streamlit/secrets.toml or Cloud Secrets.
     for cand in (st.session_state.api_key_override, None, os.getenv("GEMINI_API_KEY", "")):
         if cand is None:
             try:
@@ -459,7 +485,7 @@ def build_coachbot_prompt(athlete: dict, prompt_cfg: dict, custom_note: str, wea
         "Never prescribe max adult lifts or ignore allergies/injuries. "
         "Intersect multiple injuries cleanly so ZERO recommended exercises load ANY injured joint. Return ONLY raw valid JSON."
     )
-    chart_hint = '7 objects [{"label":"Mon","value":6},...]' if prompt_cfg["chart"] == "intensity" else '3 objects [{"label":"Carbohydrates","value":55},{"label":"Protein","value":25},{"label":"Healthy Fats","value":20}]'
+    chart_hint = '7 objects [{"label":"Mon","value":6},...]' if prompt_cfg.get("chart", "intensity") == "intensity" else '3 objects [{"label":"Carbohydrates","value":55},{"label":"Protein","value":25},{"label":"Healthy Fats","value":20}]'
     user_msg = (
         f"<ATHLETE_PROFILE>\nName: {athlete['name'] or 'Athlete'} (Age {athlete['age']})\nSport: {athlete['sport']} | Position: {athlete['position']}\n"
         f"Injuries: {inj_txt} | Stage: {athlete.get('pain_stage', 'Clear')}\nIntensity: {athlete['intensity']} | Style: {athlete.get('style', 'Conditioning')} | Tier: {athlete['resource']}\n"
@@ -598,9 +624,9 @@ def open_profile_dialog():
     c9, c10 = st.columns(2)
     goal_v = c9.selectbox("Primary Goal", GOALS_LIST, index=GOALS_LIST.index(a["goal"]))
     tone_v = c10.selectbox("Coach Tone", COACH_TONES, index=COACH_TONES.index(a["tone"]))
-    if st.button("Save & Refresh My Session", type="primary", width="stretch"):
+    if st.button("Save Profile & Update Session", type="primary", width="stretch"):
         a.update({"name": name_v.strip() or "Athlete", "age": int(age_v), "sport": sport_v, "position": pos_v, "injuries": inj_v, "pain_stage": stage_v, "style": style_v, "intensity": int_v, "resource": res_v, "diet": diet_v, "calories": cal_v, "allergies": alg_v, "goal": goal_v, "tone": tone_v})
-        cfg = next(c for c in COACH_PROMPTS if c["id"] == st.session_state.selected_prompt_id)
+        cfg = next((c for c in get_active_workflows() if c["id"] == st.session_state.selected_prompt_id), get_active_workflows()[0])
         st.session_state.last_result = build_offline_benchmark(cfg, a)
         st.rerun()
 
@@ -608,8 +634,8 @@ def open_profile_dialog():
 @st.fragment
 def render_timer_widget(title_lbl: str, secs: int):
     render_html(f"""
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; padding:7px 10px; border-radius:10px; background:rgba(93,166,152,0.16); border:1px solid rgba(93,166,152,0.4);">
-      <div><strong id="cb-t-disp" style="font-size:1.05rem;">{secs}s</strong> <span style="font-size:0.78rem; opacity:0.8;">{html.escape(title_lbl)}</span></div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; border-radius:10px; background:rgba(93,166,152,0.14);">
+      <div><strong id="cb-t-disp" style="font-size:1.05rem;">{secs}s</strong> <span style="font-size:0.78rem; opacity:0.82;">{html.escape(title_lbl)}</span></div>
       <button id="cb-start-btn" type="button" style="border:none; border-radius:8px; padding:4px 10px; background:#D92D20; color:#FFF; font-weight:700; font-size:0.8rem; cursor:pointer;">Start {secs}s</button>
     </div>
     <script>(function(){{
@@ -640,7 +666,7 @@ if not st.session_state.onboarded:
     c_left, c_right = st.columns([0.96, 1.15], gap="large")
     with c_left:
         with st.container(key="welcome_card"):
-            render_html("<div style='color:#FFFDF7; font-size:1.15rem; font-weight:900;'>Your Personal Position &amp; Injury-Safe Coach</div><div style='color:#F7E7BE; font-size:0.83rem; margin-bottom:0.55rem;'>Zero gym required. Get drills, injury shields, hydration &amp; match meals tuned to how you actually play.</div>")
+            render_html("<div style='color:#FFFDF7; font-size:1.18rem; font-weight:900;'>Train smarter for your position</div><div style='color:#F7E7BE; font-size:0.83rem; margin-bottom:0.6rem;'>Safe drills, injury shields, hydration &amp; match meals tuned to how you play — zero gym needed.</div>")
             r1a, r1b = st.columns(2, gap="small")
             w_name = r1a.text_input("1. Your Name", value=st.session_state.athlete["name"], placeholder="Enter your name")
             w_sport = r1b.selectbox("2. Sport", list(SPORTS_POSITIONS.keys()), index=list(SPORTS_POSITIONS.keys()).index(w_sp), key="w_sport_sel")
@@ -651,17 +677,18 @@ if not st.session_state.onboarded:
             w_inj = r3a.selectbox("5. Any Pain / Injury Today?", ["None (Healthy)"] + INJURY_OPTIONS, key="w_inj_sel")
             w_goal = r3b.selectbox("6. Main Goal", GOALS_LIST, index=GOALS_LIST.index("Post-Injury Safe Recovery" if w_inj != "None (Healthy)" else st.session_state.athlete["goal"]))
             injs_init = [] if w_inj == "None (Healthy)" else [w_inj]
-            shield_note = f"Injury Shield ON for {w_inj}: all high-impact loads blocked automatically." if injs_init else f"{w_pos} · {w_sport} ready on {w_gear.split('(')[0].strip()}."
-            render_html(f'<div class="coach-bubble">{html.escape(shield_note)}</div>')
+            shield_note = f"Injury Shield ON for {w_inj}: high-impact loads blocked automatically." if injs_init else f"{w_pos} · {w_sport} ready ({w_gear.split('(')[0].strip()})."
+            render_html(f'<div class="ready-status-pill">{html.escape(shield_note)}</div>')
             if st.button("Start Today's Session →", key="welcome_continue_btn", width="stretch"):
-                p_start = next(c for c in COACH_PROMPTS if c["id"] == ("P02" if injs_init else "P01"))
+                wfs = get_active_workflows()
+                p_start = next(w for w in wfs if w["id"] == ("P02" if injs_init else "P01"))
                 st.session_state.athlete.update({"name": w_name.strip() or "Athlete", "sport": w_sport, "position": w_pos, "resource": w_gear, "injuries": injs_init, "pain_stage": PAIN_STAGES[2] if injs_init else PAIN_STAGES[0], "goal": w_goal})
                 st.session_state.active_pillar = p_start["pillar"]
                 st.session_state.selected_prompt_id = p_start["id"]
                 st.session_state.last_result = build_offline_benchmark(p_start, st.session_state.athlete)
                 sys_m, usr_m = build_coachbot_prompt(st.session_state.athlete, p_start, "", None)
                 st.session_state.last_compiled_prompt = f"[SYSTEM]\n{sys_m}\n\n[USER]\n{usr_m}"
-                st.session_state.last_meta = {"model": "Today's Starter Playbook", "prompt_cfg": p_start, "raw_text": json.dumps(st.session_state.last_result, indent=2)}
+                st.session_state.last_meta = {"model": "Starter Session", "prompt_cfg": p_start, "raw_text": json.dumps(st.session_state.last_result, indent=2)}
                 st.session_state.onboarded = True
                 st.rerun()
     with c_right:
@@ -669,7 +696,7 @@ if not st.session_state.onboarded:
         st.markdown(f'<div class="mascot-stage">{mascot_markup}<div class="coach-spotlight-ring"></div></div>', unsafe_allow_html=True)
 
 # ------------------------------------------------------------------------------
-# SCREEN 1: IMPACTFUL GAMIFIED ATHLETE WORKSPACE (FULL-WIDTH 5-CARD DECK)
+# SCREEN 1: CLEAN EDITORIAL ATHLETE LOCKER & CUSTOMIZABLE WORKFLOW ENGINE
 # ------------------------------------------------------------------------------
 
 else:
@@ -684,6 +711,8 @@ else:
     if st.session_state.get("toast_msg"):
         st.toast(st.session_state.pop("toast_msg"))
     athlete = st.session_state.athlete
+    workflows = get_active_workflows()
+    wf_map = {w["id"]: w for w in workflows}
 
     with st.sidebar:
         st.markdown(f"### {html.escape(athlete['name'] or 'Athlete')}")
@@ -694,9 +723,14 @@ else:
             st.session_state.onboarded = False
             st.rerun()
         st.divider()
+        with st.expander("Quick Athlete Scenarios", expanded=False):
+            pr_sb = st.selectbox("Scenario", ["Choose..."] + list(EVAL_PRESETS.keys()), label_visibility="collapsed")
+            if st.button("Load Scenario", width="stretch") and pr_sb != "Choose...":
+                st.session_state["_pending_eval_preset"] = pr_sb
+                st.rerun()
         with st.expander("Gemini API Key Override", expanded=False):
             st.text_input("GEMINI_API_KEY", type="password", key="api_key_override", placeholder="Reads Secrets / .env cleanly")
-            st.caption("Keep keys private. Revoke test keys after grading.")
+            st.caption("Never commit private keys publicly. Delete temporary keys after grading.")
         if st.button("Reset XP, Water & Logs", width="stretch"):
             st.session_state.update({"run_logs": [], "xp": 0, "xp_plan_awarded": False, "completed_drills": [], "warmup_xp_done": False, "water_ml": 0, "unlocked_badges": []})
             st.rerun()
@@ -706,18 +740,15 @@ else:
 
     h_l, h_r = st.columns([2.4, 1.3], gap="medium")
     with h_l:
-        sh_lbl = f"Shield Active: {' + '.join(athlete['injuries'])}" if athlete["injuries"] else "Healthy · Full Clear Shield"
-        sh_col = T["accent"] if athlete["injuries"] else T["green"]
-        b_html = "".join(f'<span class="cb-xp">{html.escape(b)}</span> ' for b in st.session_state.unlocked_badges)
+        sh_lbl = f"Shield: {' + '.join(athlete['injuries'])}" if athlete["injuries"] else "Healthy · Clear"
+        sh_html = f'<span class="ed-shield-pill">{html.escape(sh_lbl)}</span>' if athlete["injuries"] else f'<span class="ed-xp">{html.escape(sh_lbl)}</span>'
         render_html(f"""
         <div>
-          <div class="cb-kicker">COACHBOT AI · POSITION &amp; INJURY-SAFE LOCKER</div>
-          <div style="font-size:1.38rem; font-weight:900; letter-spacing:-0.4px;">{html.escape(athlete['name'] or 'Athlete')} · {html.escape(athlete['sport'])} ({html.escape(athlete['position'])})</div>
-          <div style="margin-top:0.25rem; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span class="cb-tag" style="color:{sh_col} !important; border-color:{sh_col};">{html.escape(sh_lbl)}</span>
-            <span class="cb-tag">{html.escape(athlete['resource'].split('(')[0].strip())}</span>
-            <span class="cb-xp">{html.escape(lvl_txt)} — {st.session_state.xp} XP</span>
-            {b_html}
+          <div style="font-size:1.48rem; font-weight:900; letter-spacing:-0.45px;">{html.escape(athlete['name'] or 'Athlete')} · {html.escape(athlete['sport'])} ({html.escape(athlete['position'])})</div>
+          <div style="margin-top:0.25rem; display:flex; flex-wrap:wrap; align-items:center;">
+            {sh_html}
+            <span class="ed-pill">{html.escape(athlete['resource'].split('(')[0].strip())}</span>
+            <span class="ed-xp">{html.escape(lvl_txt)} — {st.session_state.xp} XP</span>
           </div>
         </div>
         """)
@@ -728,45 +759,47 @@ else:
         rc2.toggle("Dark Mode", key="dark_theme")
         st.progress(max(lvl_pct, 4) if st.session_state.xp else 0)
 
-    tab_today, tab_tools, tab_eval = st.tabs(["Today's Training", "Match-Day Check-In & Hydration", "Prompt & Tuning Lab"])
-    prompt_map = {p["id"]: p for p in COACH_PROMPTS}
+    tab_train, tab_checkin, tab_custom = st.tabs(["Train", "Check-In", "Customize Workflows"])
 
     # --------------------------------------------------------------------------
-    # TAB 1: FULL-WIDTH 5-CARD 3D DECK + INSTANT PLAYBOOK + INTERACTIVE QUESTS
+    # TAB 1: UNIFIED MODE SELECTOR + CLEAN EDITORIAL PLAYBOOK (ZERO BOX CLUTTER)
     # --------------------------------------------------------------------------
-    with tab_today:
-        deck_cols = st.columns(5, gap="small")
-        for idx, card in enumerate(PILLAR_DECK):
-            sel = st.session_state.active_pillar == card["key"]
-            uri = pillar_icon_uri(card["icon"], 84)
-            with deck_cols[idx]:
-                render_html(f'<div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; background:{T["soft"] if sel else T["surface"]}; border:2px solid {T["accent"] if sel else T["border"]};"><img src="{uri}" style="width:38px; height:38px; object-fit:contain; flex-shrink:0;"/><div style="min-width:0;"><div style="font-size:0.86rem; font-weight:800; line-height:1.15; white-space:nowrap;">{html.escape(card["key"])}</div><div style="font-size:0.72rem; opacity:0.78; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{html.escape(card["sub"])}</div></div></div>')
-                if st.button("✓ Active" if sel else "Open", key=f"pil_btn_{card['key']}", width="stretch"):
-                    st.session_state.active_pillar = card["key"]
-                    st.session_state.selected_prompt_id = card["prompt_ids"][0]
-                    st.rerun()
+    with tab_train:
+        cat_keys = [c["key"] for c in PILLAR_DECK]
+        if st.session_state.active_pillar not in cat_keys:
+            st.session_state.active_pillar = cat_keys[0]
+        picked_cat = st.segmented_control("1. What do you want to focus on?", cat_keys, default=st.session_state.active_pillar, key="cat_seg")
+        if picked_cat and picked_cat != st.session_state.active_pillar:
+            st.session_state.active_pillar = picked_cat
+            cat_wfs = [w["id"] for w in workflows if w["pillar"] == picked_cat]
+            if cat_wfs:
+                st.session_state.selected_prompt_id = cat_wfs[0]
+                st.rerun()
 
-        cur_deck = next(c for c in PILLAR_DECK if c["key"] == st.session_state.active_pillar)
-        m_ids = cur_deck["prompt_ids"]
+        cat_wfs = [w for w in workflows if w["pillar"] == st.session_state.active_pillar]
+        if not cat_wfs:
+            cat_wfs = workflows[:2]
+        m_ids = [w["id"] for w in cat_wfs]
         if st.session_state.selected_prompt_id not in m_ids:
             st.session_state.selected_prompt_id = m_ids[0]
-        m_lbls = {pid: prompt_map[pid]["plain_mode"] for pid in m_ids}
+        m_lbls = {w["id"]: f"{w['plain_mode']} ({w['id']})" for w in cat_wfs}
 
-        c_mode, c_note, c_act = st.columns([1.25, 1.45, 1.15], gap="small")
-        picked_pid = c_mode.radio("Focus Mode", m_ids, index=m_ids.index(st.session_state.selected_prompt_id), format_func=lambda pid, _m=m_lbls: _m[pid], horizontal=True, key=f"mode_{cur_deck['key']}")
-        st.session_state.selected_prompt_id = picked_pid
-        active_p = prompt_map[picked_pid]
-        custom_note = c_note.text_input("Anything hurting or match this week?", key="custom_note_input", placeholder="e.g., Match in 3 days, mild right knee tightness...")
+        picked_pid = st.pills("2. Choose Routine (editable in Customize Workflows)", m_ids, default=st.session_state.selected_prompt_id, format_func=lambda pid, _m=m_lbls: _m[pid], key=f"wf_pills_{st.session_state.active_pillar}")
+        if picked_pid and picked_pid != st.session_state.selected_prompt_id:
+            st.session_state.selected_prompt_id = picked_pid
+        active_p = wf_map.get(st.session_state.selected_prompt_id, cat_wfs[0])
+        is_edited = active_p["id"] in st.session_state.workflow_overrides or any(c["id"] == active_p["id"] for c in st.session_state.custom_workflows)
+
+        c_note, c_act = st.columns([1.65, 1.05], gap="small")
+        custom_note = c_note.text_input("Weekly note or soreness (optional)", key="custom_note_input", placeholder="e.g., Match in 3 days, mild knee soreness...")
         with c_act:
             st.markdown("<div style='height:1.55rem;'></div>", unsafe_allow_html=True)
             b1, b2 = st.columns(2, gap="small")
             do_gen = b1.button("Generate AI Plan", key="btn_generate_plan", type="primary", width="stretch")
-            do_prev = b2.button("Try Sample Plan", key="btn_preview_sample", width="stretch")
+            do_prev = b2.button("Sample Plan", key="btn_preview_sample", width="stretch")
 
-        u_temp = float(st.session_state.get("lab_temp", 0.25 if athlete["injuries"] else active_p["temp"]))
-        u_top_p = float(st.session_state.get("lab_top_p", active_p["top_p"]))
-        u_top_k = int(st.session_state.get("lab_top_k", 40))
-        u_model = st.session_state.get("lab_model", ACTIVE_MODELS[0])
+        if is_edited:
+            st.caption(f"Using customized **{active_p['id']} ({active_p['plain_mode']})** · `Temp {active_p['temp']}`")
 
         if do_prev:
             sys_m, usr_m = build_coachbot_prompt(athlete, active_p, custom_note, st.session_state.weather_ctx)
@@ -779,19 +812,21 @@ else:
                 st.session_state.xp_plan_awarded = True
                 if athlete["injuries"]:
                     award_badge("Injury Smart")
-                if active_p["chart"] == "macros":
+                if active_p.get("chart") == "macros":
                     award_badge("Fuel Smart")
             st.rerun()
 
         if do_gen:
             if not api_key:
-                st.error("Add GEMINI_API_KEY in Sidebar or Secrets for live AI generation — use 'Try Sample Plan' anytime.")
+                st.error("Add GEMINI_API_KEY in Sidebar or Secrets for live AI generation — or tap Sample Plan anytime.")
             else:
                 sys_m, usr_m = build_coachbot_prompt(athlete, active_p, custom_note, st.session_state.weather_ctx)
                 st.session_state.last_compiled_prompt = f"[SYSTEM]\n{sys_m}\n\n[USER]\n{usr_m}"
-                with st.spinner(f"CoachBot building {athlete['position']} session on {u_model}..."):
-                    res_d, meta = call_gemini_coach(sys_m, usr_m, u_model, u_temp, u_top_p, u_top_k, api_key, ACTIVE_MODELS)
-                st.session_state.run_logs.insert(0, {"Time": datetime.now().strftime("%H:%M:%S"), "Workflow": active_p["id"], "Sport": athlete["sport"], "Position": athlete["position"], "Injuries": ", ".join(athlete["injuries"]) or "None", "Model": meta["model"], "Temp": u_temp, "Latency_ms": meta["latency_ms"], "Status": meta["status"], "Rating": "-"})
+                use_model = st.session_state.get("lab_model", ACTIVE_MODELS[0])
+                use_temp = 0.25 if athlete["injuries"] else float(active_p["temp"])
+                with st.spinner(f"CoachBot building {athlete['position']} session on {use_model}..."):
+                    res_d, meta = call_gemini_coach(sys_m, usr_m, use_model, use_temp, float(active_p["top_p"]), int(active_p.get("top_k", 40)), api_key, ACTIVE_MODELS)
+                st.session_state.run_logs.insert(0, {"Time": datetime.now().strftime("%H:%M:%S"), "Workflow": active_p["id"], "Sport": athlete["sport"], "Position": athlete["position"], "Injuries": ", ".join(athlete["injuries"]) or "None", "Model": meta["model"], "Temp": use_temp, "Latency_ms": meta["latency_ms"], "Status": meta["status"], "Rating": "-"})
                 if res_d is not None:
                     st.session_state.last_result = res_d
                     st.session_state.last_meta = {**meta, "prompt_cfg": active_p}
@@ -799,37 +834,38 @@ else:
                     st.session_state.xp += 25
                     if athlete["injuries"]:
                         award_badge("Injury Smart")
-                    if active_p["chart"] == "macros":
+                    if active_p.get("chart") == "macros":
                         award_badge("Fuel Smart")
                     st.rerun()
                 else:
-                    st.error(f"Gemini error ({meta['error']}). Logged cleanly in Prompt & Tuning Lab.")
+                    st.error(f"Gemini error ({meta['error']}). Logged in Customize Workflows.")
 
         res = st.session_state.last_result or build_offline_benchmark(active_p, athlete)
-        meta = st.session_state.last_meta or {"model": "Ready Starter Session", "prompt_cfg": active_p}
-        p_used = meta.get("prompt_cfg", active_p)
+        p_used = st.session_state.last_meta.get("prompt_cfg", active_p)
 
         avoids = res.get("avoid_movements") or []
         if avoids:
-            render_html(f'<div class="cb-avoid"><div class="cb-kicker">DO NOT PERFORM TODAY · SAFETY SHIELD</div><ul style="margin:0.28rem 0 0 1.15rem; font-size:0.87rem;">{"".join(f"<li>{html.escape(str(x))}</li>" for x in avoids)}</ul></div>')
+            pills_html = "".join(f'<span class="ed-shield-pill">{html.escape(str(x))}</span>' for x in avoids)
+            render_html(f'<div class="ed-sec"><strong>Blocked Today (Safety Shield)</strong><div style="margin-top:0.35rem;">{pills_html}</div></div>')
 
-        b_left, b_mid, b_right = st.columns([1.05, 1.05, 0.95], gap="small")
-        b_left.markdown(f'<div class="cb-card" style="height:100%;"><div style="display:flex; gap:8px; align-items:center;"><img src="{pillar_icon_uri("tactics_3d.png", 60)}" width="26"/><strong>Why This Fits {html.escape(athlete["position"])}</strong></div><div style="font-size:0.85rem; margin-top:0.35rem;">{html.escape(str(res.get("position_fit_why","")))}</div></div>', unsafe_allow_html=True)
-        b_mid.markdown(f'<div class="cb-card" style="height:100%;"><div style="display:flex; gap:8px; align-items:center;"><img src="{pillar_icon_uri("workout_3d.png", 60)}" width="26"/><strong>No-Gym Field Swap</strong></div><div style="font-size:0.85rem; margin-top:0.35rem;">{html.escape(str(res.get("grassroots_fallback","")))}</div></div>', unsafe_allow_html=True)
-        with b_right:
-            st.markdown(f"**Session Timer ({html.escape(p_used['plain_mode'])})**")
+        b1, b2, b3 = st.columns([1.1, 1.0, 0.95], gap="large")
+        b1.markdown(f"**Why This Fits {athlete['position']}**  \n{res.get('position_fit_why', '')}")
+        b2.markdown(f"**No-Gym Field Swap**  \n{res.get('grassroots_fallback', '')}")
+        with b3:
+            st.markdown(f"**{p_used['plain_mode']} Timer**")
             render_timer_widget(p_used["plain_mode"], 90 if p_used["id"] in ("P06", "P08") else 60)
 
         drills = res.get("main_drills") or []
         done_cnt = sum(1 for i in range(len(drills)) if i in st.session_state.completed_drills)
-        st.markdown(f"**Today's Drill Quests ({done_cnt} / {len(drills)} Done)**")
+        render_html('<div class="ed-sec"></div>')
+        st.markdown(f"### Drill Quests ({done_cnt} / {len(drills)} Complete)")
         st.progress(done_cnt / max(len(drills), 1))
         for idx, raw_d in enumerate(drills):
             act, why = str(raw_d).split("—", 1) if "—" in str(raw_d) else (str(raw_d), f"Tuned for {athlete['position']}.")
             is_done = idx in st.session_state.completed_drills
             qc1, qc2 = st.columns([4.6, 0.9], gap="small")
-            qc1.markdown(f'<div class="cb-drill" style="opacity:{"0.72" if is_done else "1.0"};"><div><span class="cb-tag">Quest 0{idx+1}</span><strong>{html.escape(act.strip())}</strong></div><div class="cb-why"><strong>Why:</strong> {html.escape(why.strip())}</div></div>', unsafe_allow_html=True)
-            if qc2.button("✓ Done" if is_done else "+10 XP", key=f"qbtn_{idx}", width="stretch"):
+            qc1.markdown(f"**0{idx+1}. {act.strip()}**  \n<span style='opacity:0.78; font-size:0.88rem;'>{html.escape(why.strip())}</span>", unsafe_allow_html=True)
+            if qc2.button("Done" if is_done else "+10 XP", key=f"qbtn_{idx}", width="stretch"):
                 if not is_done:
                     st.session_state.completed_drills.append(idx)
                     st.session_state.xp += 10
@@ -837,46 +873,49 @@ else:
                         award_badge("Drill Finisher")
                     st.rerun()
 
-        w1, w2 = st.columns(2, gap="small")
-        w1.markdown(f'<div class="cb-card"><div class="cb-kicker">WARM-UP &amp; PREP</div><ul style="margin:0.35rem 0 0 1.1rem; font-size:0.86rem;">{"".join(f"<li>{html.escape(str(x))}</li>" for x in res.get("warmup", []))}</ul></div>', unsafe_allow_html=True)
-        w2.markdown(f'<div class="cb-card"><div class="cb-kicker">COOLDOWN &amp; ALLERGY-SAFE FUEL</div><ul style="margin:0.35rem 0 0 1.1rem; font-size:0.86rem;">{"".join(f"<li>{html.escape(str(x))}</li>" for x in res.get("cooldown_fuel", []))}</ul></div>', unsafe_allow_html=True)
+        render_html('<div class="ed-sec"></div>')
+        w1, w2 = st.columns(2, gap="large")
+        w1.markdown("**Warm-Up & Prep**\n" + "\n".join(f"- {w}" for w in res.get("warmup", [])))
+        w2.markdown("**Cooldown & Allergy-Safe Fuel**\n" + "\n".join(f"- {c}" for c in res.get("cooldown_fuel", [])))
 
-        sch_l, sch_r = st.columns([1.25, 1.0], gap="medium")
+        render_html('<div class="ed-sec"></div>')
+        sch_l, sch_r = st.columns([1.25, 1.0], gap="large")
         with sch_l:
             weekly = res.get("weekly_plan") or []
             if weekly:
                 keys = list(weekly[0].keys())
                 th = "".join(f"<th>{html.escape(k.replace('Safety_Cue','Safety Note'))}</th>" for k in keys)
                 trs = "".join("<tr>" + "".join(f"<td>{html.escape(str(r.get(k,'')))}</td>" for k in keys) + "</tr>" for r in weekly)
-                render_html(f'<div class="cb-card" style="overflow-x:auto;"><div class="cb-kicker" style="margin-bottom:0.3rem;">7-DAY POSITION SCHEDULE</div><table class="cb-tbl"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+                render_html(f'<div style="font-weight:800; margin-bottom:0.35rem;">7-Day Position Schedule</div><table class="ed-tbl"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table>')
         with sch_r:
-            render_coach_altair(res.get("chart_data") or [], p_used["chart"], is_dark)
-        st.info(res.get("safety_note", "Stop if sharp pain >=3/10."))
+            render_coach_altair(res.get("chart_data") or [], p_used.get("chart", "intensity"), is_dark)
+        st.caption(res.get("safety_note", "Stop immediately if sharp joint pain reaches >=3/10."))
 
     # --------------------------------------------------------------------------
-    # TAB 2: PRACTICAL MATCH-DAY PAIN CHECK-IN & LIVE WEATHER HYDRATION TRACKER
+    # TAB 2: PRACTICAL CHECK-IN (PAIN METER + WEATHER HYDRATION + EXPORT)
     # --------------------------------------------------------------------------
-    with tab_tools:
+    with tab_checkin:
         t_left, t_right = st.columns(2, gap="large")
         with t_left:
-            st.markdown("### Quick Pain & Safe-to-Play Check")
-            pain_val = st.slider("How does the joint or body feel right now? (0 = Fresh, 10 = Sharp Pain)", 0, 10, 2 if athlete["injuries"] else 0)
+            st.markdown("### Pain & Readiness Check-In")
+            pain_val = st.slider("Current joint soreness (0 = Fresh, 10 = Sharp Pain)", 0, 10, 2 if athlete["injuries"] else 0)
             if pain_val <= 2:
-                st.success(f"Green Light ({pain_val}/10): Cleared for today's controlled {athlete['position']} quests cleanly.")
+                st.success(f"Green Light ({pain_val}/10): Ready for today's position-safe {athlete['position']} session.")
             elif pain_val <= 4:
-                st.warning(f"Amber Caution ({pain_val}/10): Skip sprints & jumps — switch Today's Training to Safe Rehab mode.")
+                st.warning(f"Amber Caution ({pain_val}/10): Skip sprints & jumps — switch to Safe Rehab.")
             else:
-                st.error(f"Red Stop ({pain_val}/10): Stop active drills now, ice/rest cleanly, and consult a physiotherapist.")
+                st.error(f"Red Stop ({pain_val}/10): Stop active drills now, rest, and consult a physiotherapist.")
 
-            st.markdown("### Earned Achievements & Playbook Export")
+            render_html('<div class="ed-sec"></div>')
+            st.markdown("### Badges & Playbook Export")
             b_list = ["Injury Smart", "Fuel Smart", "Timer Finisher", "Drill Finisher", "Hydrated Pro"]
-            render_html(" ".join(f'<span class="{"cb-xp" if b in st.session_state.unlocked_badges else "cb-tag"}">{html.escape(b)} {"✓" if b in st.session_state.unlocked_badges else ""}</span>' for b in b_list))
+            render_html("".join(f'<span class="{"ed-xp" if b in st.session_state.unlocked_badges else "ed-pill"}">{html.escape(b)} {"✓" if b in st.session_state.unlocked_badges else ""}</span>' for b in b_list))
             md_doc = "\n".join([f"# CoachBot Plan ({athlete['sport']} · {athlete['position']})", str(res.get("summary", "")), *[f"- {d}" for d in res.get("main_drills", [])]])
             st.download_button("Download Today's Playbook (.md)", md_doc, file_name="coachbot_playbook.md", mime="text/markdown", width="stretch")
 
         with t_right:
             st.markdown("### Match Heat Hydration Calculator (Open-Meteo)")
-            city_in = st.text_input("Enter your field / training city", placeholder="e.g., Mumbai, Tamale, Manchester, Toronto")
+            city_in = st.text_input("Training city", placeholder="e.g., Mumbai, Tamale, Manchester, Toronto")
             if city_in.strip():
                 st.session_state.weather_ctx = fetch_weather_open_meteo(city_in)
             wx = st.session_state.weather_ctx
@@ -884,13 +923,13 @@ else:
             if wx:
                 temp_c = float(wx.get("temp_c") or 24)
                 need_ml = 2200 if temp_c >= 30 else 1800 if temp_c >= 23 else 1500
-                st.info(f"**{wx['city']}** — {temp_c}°C · {wx.get('humidity')}% Humidity -> Target **{need_ml} ml** fluids today + 1 pinch sea salt & half lemon per bottle.")
+                st.info(f"**{wx['city']}** · {temp_c}°C · {wx.get('humidity')}% RH -> Target **{need_ml} ml** fluids today + pinch of salt & lemon.")
             else:
-                st.caption("Default moderate climate target: **1,500 ml** match fluids (pre-game 400ml, halftime 250ml, recovery 850ml).")
+                st.caption("Default moderate target: **1,500 ml** (400ml pre-match, 250ml halftime, 850ml recovery).")
 
             st.metric("Water Logged Today", f"{st.session_state.water_ml} / {need_ml} ml")
             st.progress(min(st.session_state.water_ml / max(need_ml, 1), 1.0))
-            if st.button("+250 ml Water Bottle Drank (+5 XP)", width="stretch"):
+            if st.button("+250 ml Bottle Drank (+5 XP)", width="stretch"):
                 st.session_state.water_ml += 250
                 st.session_state.xp += 5
                 if st.session_state.water_ml >= 750:
@@ -899,59 +938,81 @@ else:
                 st.rerun()
 
     # --------------------------------------------------------------------------
-    # TAB 3: PROMPT & TUNING LAB (10 WORKFLOWS, EDGE CASES, RAW JSON, TELEMETRY)
+    # TAB 3: CUSTOMIZE ALL 10+ WORKFLOWS (INDIVIDUAL EDIT + INDIVIDUAL RESET)
     # --------------------------------------------------------------------------
-    with tab_eval:
-        e1, e2 = st.columns([1.25, 1.0], gap="medium")
-        pr_pick = e1.selectbox("Load Benchmark Athlete Preset -> Studio", ["Custom Athlete"] + list(EVAL_PRESETS.keys()))
-        if e1.button("Apply Preset to Today's Training", width="stretch") and pr_pick != "Custom Athlete":
-            st.session_state["_pending_eval_preset"] = pr_pick
-            st.rerun()
-        with e2:
-            m1, m2 = st.columns(2, gap="small")
-            m1.selectbox("Gemini Model", ACTIVE_MODELS, index=0, key="lab_model")
-            m2.slider("Temperature", 0.10, 0.95, 0.25 if athlete["injuries"] else 0.30, 0.05, key="lab_temp")
-            m3, m4 = st.columns(2, gap="small")
-            m3.slider("Top-P", 0.70, 1.00, 0.88, 0.02, key="lab_top_p")
-            m4.slider("Top-K", 10, 60, 40, 5, key="lab_top_k")
+    with tab_custom:
+        cw_l, cw_r = st.columns([1.25, 1.0], gap="large")
+        with cw_l:
+            rev = int(st.session_state.get("cust_rev", 0))
+            st.markdown("### Customize Workflows (P01-P10 or Create New)")
+            opts = [w["id"] for w in workflows] + ["+ Create Custom Workflow"]
+            lbls = {w["id"]: f"{w['id']} · {w['plain_mode']} ({w['pillar']})" for w in workflows}
+            lbls["+ Create Custom Workflow"] = "+ Create New Custom Workflow"
+            pick_id = st.selectbox("Pick workflow to customize or reset", opts, format_func=lambda x, _l=lbls: _l[x], key=f"cust_pick_id_{rev}")
 
-        view_mode = st.radio("Inspect Generated Output", ["Before vs. After Diff", "Prompt, Raw Gemini Output & JSON"], horizontal=True)
-        if view_mode == "Before vs. After Diff":
-            d1, d2 = st.columns(2, gap="small")
-            d1.markdown("**Before (Generic Unstructured Advice)**")
-            d1.info("Drink water, do sprints and pushups three times a week, eat healthy meals, and stop if anything hurts.")
-            d2.markdown("**After (Position & Injury-Safe Playbook)**")
-            d2.success("\n\n".join(f"- {d}" for d in res.get("main_drills", [])))
-        else:
-            if st.session_state.last_meta.get("raw_text"):
-                st.code(st.session_state.last_meta["raw_text"], language="json")
-            st.code(st.session_state.last_compiled_prompt or build_coachbot_prompt(athlete, active_p, custom_note, st.session_state.weather_ctx)[1], language="markdown")
+            if pick_id == "+ Create Custom Workflow":
+                new_n = st.text_input("Workflow Short Name", placeholder="e.g., Death Overs Bowling Prep")
+                new_cat = st.selectbox("Category", [c["key"] for c in PILLAR_DECK])
+                new_inst = st.text_area("Coaching Prompt Instruction", height=90, placeholder="Describe exact drills, constraints, and focus rules...")
+                n1, n2, n3 = st.columns(3, gap="small")
+                n_temp = n1.slider("Creativity", 0.10, 0.95, 0.45, 0.05, key="new_t")
+                n_topp = n2.slider("Top-P", 0.70, 1.00, 0.90, 0.02, key="new_p")
+                n_ch = n3.selectbox("Chart", ["intensity", "macros"], key="new_c")
+                if st.button("Add Custom Workflow", type="primary", width="stretch") and new_n.strip() and new_inst.strip():
+                    nid = f"P{11 + len(st.session_state.custom_workflows):02d}"
+                    st.session_state.custom_workflows.append({"id": nid, "pillar": new_cat, "plain_mode": new_n.strip(), "tag": "Custom", "title": new_n.strip(), "temp": float(n_temp), "top_p": float(n_topp), "top_k": 40, "chart": n_ch, "instruction": new_inst.strip()})
+                    st.session_state.active_pillar = new_cat
+                    st.session_state.selected_prompt_id = nid
+                    st.toast(f"Created {nid}: {new_n.strip()}!")
+                    st.rerun()
+            else:
+                cur = wf_map[pick_id]
+                e_mode = st.text_input("Routine Label", value=cur["plain_mode"], key=f"ed_lbl_{pick_id}_{rev}")
+                e_inst = st.text_area("Coaching Prompt Instruction", value=cur["instruction"], height=90, key=f"ed_inst_{pick_id}_{rev}")
+                p1, p2, p3 = st.columns(3, gap="small")
+                e_temp = p1.slider("Creativity (Temp)", 0.10, 0.95, float(cur["temp"]), 0.05, key=f"ed_t_{pick_id}_{rev}")
+                e_topp = p2.slider("Top-P", 0.70, 1.00, float(cur["top_p"]), 0.02, key=f"ed_p_{pick_id}_{rev}")
+                e_topk = p3.slider("Top-K", 10, 60, int(cur.get("top_k", 40)), 5, key=f"ed_k_{pick_id}_{rev}")
 
-        p_rows = "".join(f"<tr><td><strong>{p['id']}</strong></td><td>{html.escape(p['pillar'])}</td><td>{html.escape(p['title'])}</td><td>{p['temp']}</td><td>{p['top_p']}</td></tr>" for p in COACH_PROMPTS)
-        evo_rows = "".join(f"<tr><td><strong>{v}</strong></td><td>{f}</td><td>{r}</td></tr>" for v, f, r in [
-            ("v1 (Raw sentence)", "Suggested lunges despite knee strain; missed position splits", "XML Athlete Profile + Youth Coach Persona"),
-            ("v2 (Role + limits)", "Multi-injury combinations leaked skipping/overhead work", "Strict joint-intersection lock + Temp 0.25"),
-            ("v3 (Interactive Locker)", "Added Do-Not-Perform shield, 1-tap timer, pain meter & quests", "100% injury separation across P01-P10 & Edge Cases"),
-        ])
-        edge_rows = "".join(f"<tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [
-            ("Football: Goalkeeper vs. Striker", "Lateral diving footwork, wrist stabilization & box reads", "10m explosive burst cuts & finishing agility"),
-            ("Cricket: Fast Bowler vs. Batter", "Shields lumbar spine & front landing knee impact", "Rotational forearm-wrist endurance & reaction eye"),
-            ("Compound Edge: Ankle + Shoulder + Allergies", "Zero hops AND zero overhead push simultaneously", "Removes whey, milk, paneer & peanuts across all meals"),
-            ("Ambiguous Slang Input", "'coach my knee hurts match tmrw help win'", "Triggers conservative T=0.25 shield & seated film prep"),
-        ])
-        render_html(f'<div class="cb-card" style="overflow-x:auto;"><div class="cb-kicker" style="margin-bottom:0.3rem;">POSITIONAL SPECIALIZATION &amp; COMPOUND EDGE SUITE</div><table class="cb-tbl"><thead><tr><th>Validation Case</th><th>Constraint / Branch A</th><th>Adaptation / Branch B</th></tr></thead><tbody>{edge_rows}</tbody></table></div>')
-        render_html(f'<div class="cb-card" style="overflow-x:auto;"><div class="cb-kicker" style="margin-bottom:0.3rem;">ALL 10 BRIEF WORKFLOWS (P01-P10)</div><table class="cb-tbl"><thead><tr><th>ID</th><th>Deck</th><th>Brief Feature Title</th><th>Temp</th><th>Top-P</th></tr></thead><tbody>{p_rows}</tbody></table></div>')
-        render_html(f'<div class="cb-card" style="overflow-x:auto;"><div class="cb-kicker" style="margin-bottom:0.3rem;">PROMPT EVOLUTION (V1 -&gt; V2 -&gt; V3)</div><table class="cb-tbl"><thead><tr><th>Version</th><th>Failure Observed</th><th>Fix Verified</th></tr></thead><tbody>{evo_rows}</tbody></table></div>')
+                sb1, sb2, sb3 = st.columns(3, gap="small")
+                if sb1.button("Save Changes", key=f"save_wf_{pick_id}", type="primary", width="stretch"):
+                    upd = {"plain_mode": e_mode.strip() or cur["plain_mode"], "instruction": e_inst.strip() or cur["instruction"], "temp": float(e_temp), "top_p": float(e_topp), "top_k": int(e_topk)}
+                    if any(c["id"] == pick_id for c in st.session_state.custom_workflows):
+                        for c in st.session_state.custom_workflows:
+                            if c["id"] == pick_id:
+                                c.update(upd)
+                    else:
+                        st.session_state.workflow_overrides[pick_id] = upd
+                    st.toast(f"Saved custom settings for {pick_id}.")
+                    st.rerun()
+                if sb2.button("Reset This Workflow", key=f"reset_wf_{pick_id}", width="stretch"):
+                    reset_workflow_by_id(pick_id)
+                    st.toast(f"Reset {pick_id} back to default.")
+                    st.rerun()
+                if sb3.button("Reset All Defaults", key="reset_all_wfs", width="stretch"):
+                    for w_id in list(st.session_state.workflow_overrides.keys()) + [c["id"] for c in st.session_state.custom_workflows]:
+                        reset_workflow_by_id(w_id)
+                    st.toast("All workflows restored to defaults.")
+                    st.rerun()
 
-        r1, r2, r3 = st.columns([1.2, 0.9, 1.0], gap="small")
-        rating = r1.select_slider("Coach / PE Usability Rating", [1, 2, 3, 4, 5], value=5)
-        role_v = r2.selectbox("Role", ["Youth Athlete", "PE Teacher", "Team Coach"])
-        if r3.button("Log Rating -> CSV", width="stretch") and st.session_state.run_logs:
-            st.session_state.run_logs[0]["Rating"] = f"{rating}/5 ({role_v})"
-            st.toast(f"Logged {rating}/5 ({role_v}).")
+        with cw_r:
+            st.markdown("### Engine & Session Output")
+            st.selectbox("Active Gemini Model", ACTIVE_MODELS, index=0, key="lab_model")
+            with st.expander("Inspect Compiled Prompt & Raw Output", expanded=False):
+                if st.session_state.last_meta.get("raw_text"):
+                    st.code(st.session_state.last_meta["raw_text"], language="json")
+                st.code(st.session_state.last_compiled_prompt or build_coachbot_prompt(athlete, active_p, custom_note, st.session_state.weather_ctx)[1], language="markdown")
 
-        if st.session_state.run_logs:
-            df_l = pd.DataFrame(st.session_state.run_logs)
-            st.download_button("Export Session Telemetry (.csv)", df_l.to_csv(index=False), file_name="coachbot_telemetry.csv", mime="text/csv")
-        else:
-            st.info("Clean session (0 live Gemini queries logged). Press 'Generate AI Plan' in Today's Training to record latency.")
+            r1, r2 = st.columns(2, gap="small")
+            rating = r1.select_slider("Coach / Athlete Rating", [1, 2, 3, 4, 5], value=5)
+            role_v = r2.selectbox("Validator Role", ["Youth Athlete", "PE Teacher", "Team Coach"])
+            if st.button("Attach Rating to Live Run Log", width="stretch"):
+                if st.session_state.run_logs:
+                    st.session_state.run_logs[0]["Rating"] = f"{rating}/5 ({role_v})"
+                    st.toast(f"Saved {rating}/5 ({role_v}).")
+                else:
+                    st.caption("Run 'Generate AI Plan' first to log live Gemini latency & rating.")
+
+            if st.session_state.run_logs:
+                df_l = pd.DataFrame(st.session_state.run_logs)
+                st.download_button("Export Telemetry (.csv)", df_l.to_csv(index=False), file_name="coachbot_telemetry.csv", mime="text/csv", width="stretch")
