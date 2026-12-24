@@ -3,15 +3,15 @@ font = "sans serif"
 
 [theme.light]
 primaryColor = "#D92D20"
-backgroundColor = "#FBF7EC"
-secondaryBackgroundColor = "#F7E7BE"
-textColor = "#111827"
+backgroundColor = "#FAF7F0"
+secondaryBackgroundColor = "#F4EFE2"
+textColor = "#0F1B24"
 
 [theme.dark]
 primaryColor = "#EF4444"
-backgroundColor = "#000000"
-secondaryBackgroundColor = "#111418"
-textColor = "#F5F2EB"
+backgroundColor = "#0F1B24"
+secondaryBackgroundColor = "#162632"
+textColor = "#F4F1EA"
 
 [global]
 minCachedMessageSize = 5000000

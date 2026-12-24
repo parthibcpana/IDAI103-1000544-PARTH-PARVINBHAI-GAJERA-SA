@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-103A4A?style=flat-square&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/Streamlit-Web_App-D92D20?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/>
-  <img src="https://img.shields.io/badge/google--genai-3.5_&_3.8_Flash-5DA698?style=flat-square&logo=googlegemini&logoColor=white" alt="Google GenAI"/>
+  <img src="https://img.shields.io/badge/google--genai-Gemini_3_Flash-5DA698?style=flat-square&logo=googlegemini&logoColor=white" alt="Google GenAI"/>
   <img src="https://img.shields.io/badge/Light_%26_Dark-Theme_Parity-7BC4F6?style=flat-square" alt="Dual Theme"/>
 </p>
 
@@ -22,10 +22,10 @@
 
 | Artifact | Purpose | Direct Link |
 | :--- | :--- | :--- |
-| **Main Web App** | Editorial Position & Injury-Safe Locker: `Train` (unified Focus & Routine picker, Safety Shield chips, 1-Tap Timer, XP Quests), `Check-In` (0-10 pain gauge + Open-Meteo hydration), and `Customize Workflows` (`P01-P10` + custom workflows with individual reset) | [app.py](app.py) |
+| **Main Web App** | 3D CoachBot AI Locker: `Train · Daily Coaching` (unified 3D pillar cards, Base64 SVG Body Shield & Sport Zone maps, 60fps Guided Timer, XP Quests, `Ask Coach` live adapt), `Check-In · Hydration & Trophies` (0-10 pain interlock, fillable SVG water bottle, Trophy crests), and `AI Lab & Evaluator Hub` (`P01-P10` editor, single tuning lab, 2x2 presets, live XML/JSON) | [app.py](app.py) |
 | **Experiment Notebook** | Prompt compiler checks, refinement ledger, and live tuning sweeps | [experiments.ipynb](experiments.ipynb) |
 | **Dependencies** | Exact package manifest for Streamlit Cloud deployment | [requirements.txt](requirements.txt) |
-| **Theme Configuration** | Dual Light (`#F7E7BE`) and Dark (`#000000` + `#EF4444`) config | [.streamlit/config.toml](.streamlit/config.toml) |
+| **Theme Configuration** | Dual Light (`#FAF7F0` + `#D92D20`) and Dark (`#0F1B24` + `#EF4444`) config | [.streamlit/config.toml](.streamlit/config.toml) |
 | **Live App URL** | Hosted Streamlit Community Cloud deployment | *Pending final user Streamlit Cloud link* |
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
@@ -68,11 +68,11 @@ Before writing application code, I sketched a calm sky-blue (`#7BC4F6`) welcome 
 
 ```mermaid
 flowchart LR
-    U["Welcome Screen (Sport, Position, Gear & Injury Shield)"] --> P["Instant Ready-To-Run Starter Session (0 XP Clean Start)"]
-    P --> F["Train (Focus Bar + Customizable Workflow Routines P01-P10+)"]
-    F --> M["Gemini Engine (3.5 / 3.8 / 3.1 Flash + Temp / Top-P / Top-K)"]
-    M --> V["Editorial Playbook (Safety Shield Pills, Position Swap, Timer, Drill Quests, Altair Chart)"]
-    V --> L["Check-In & Customize Workflows (Individual Reset, Live JSON & CSV Export)"]
+    U["Welcome Screen (Sport, Position, Gear, Shield & About Me)"] --> P["3D Coach Locker HUD (Avatar, Speech Bubble & SVG XP Ring)"]
+    P --> F["Train · Daily Coaching (5 Unified 3D Cards + SVG Shield & Sport Map)"]
+    F --> M["Gemini Engine (gemini-3-flash-preview -> 3.1-flash-lite-preview -> 3.1-flash-lite, 404 Fast-Fail)"]
+    M --> V["60fps Guided Timer, Drill Quests, Live Adapt, Check-In Bottle & Trophies"]
+    V --> L["AI Lab & Evaluator Hub (P01-P10 Editor, v1->v3 Ledger, XML/JSON & CSV)"]
 ```
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
@@ -80,7 +80,7 @@ flowchart LR
 ## 4. Models Used, Hyperparameter Tuning & Prompt Refinement
 
 ### Model Strategy & Resilience
-While the course brief originally referenced Gemini 1.5 Pro, legacy `1.5`, `2.0`, and `2.5` endpoints have been retired or deprecated by late 2026. Our `call_gemini_coach()` pipeline in [app.py](app.py) uses **`google-genai`** (`genai.Client`, `types`, `errors`) routing cleanly across **`gemini-3.5-flash-lite`** (default), **`gemini-3.8-flash`** (richer positional reasoning), and **`gemini-3.1-flash-lite`** (lightweight backup) with `3`-attempt exponential backoff (`1s`, `2s`, `4s`) on `429`/`503` errors and exact **Raw Gemini Output** inspection inside the `Prompt & JSON` output mode.
+While the course brief originally referenced Gemini 1.5 Pro, legacy `1.5`, `2.0`, and `2.5` endpoints are retired or unavailable to new keys. Our `call_gemini_coach()` pipeline in [app.py](app.py) uses **`google-genai`** on **`v1beta`** (`genai.Client(..., http_options={"api_version": "v1beta"})`) routing cleanly across **`gemini-3-flash-preview`** (default), **`gemini-3.1-flash-lite-preview`**, and **`gemini-3.1-flash-lite`** with immediate **`404` fast-fail** (zero wasted retries on invalid model IDs) and `3`-attempt exponential backoff (`1s`, `2s`, `4s`) strictly on transient `429`/`503` responses.
 
 ### Hyperparameter Policy
 
@@ -124,9 +124,9 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
 
 | Verification Suite | Scope Checked | Result Observed |
 | :--- | :--- | :--- |
-| **Automated AppTest (`verify_app.py`)** | Light-forced Welcome CSS (`color-scheme: light !important`), `10`-workflow matrix (`P01` to `P10`) plus isolated per-workflow customization and individual reset (`reset_workflow_by_id`), active free-tier model chain (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-3.1-flash-lite`), mocked `429` exponential-backoff retry flow, compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, dual `Altair` + `Matplotlib` telemetry paths, gamified XP (`+25` sample, `+10` quest), and Dark Mode toggle | All assertions passed cleanly (`0` unhandled exceptions) |
-| **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Shared compiler assertions across all `10` prompts (`P01` to `P10`) verifying active injury, pain stage, and allergy constraints populate deterministically before API dispatch | `10 / 10` prompts verified; live sweep cells ready to execute once `GEMINI_API_KEY` is configured in `.env` |
-| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes + Altair hover toolbar + native `⋮` popover) and `412x915` (Mobile, collapsed sidebar) | Clean editorial zero-box layout (`Train`, `Check-In`, `Customize Workflows` tabs); unified `1. What do you want to focus on?` + full-width unclipped `2. Choose Routine` pills in both Light and Dark modes; verified saving custom `P01` edits and individual `Reset This Workflow` snap-back; `0px` horizontal overflow on mobile |
+| **Automated AppTest (`verify_app.py`)** | Light-forced Welcome CSS (`color-scheme: light !important`), Base64 SVG generators (`svg_body_shield`, `svg_sport_zone`, `svg_water_bottle`, `svg_xp_ring`), `10`-workflow matrix (`P01` to `P10`) + isolated reset (`reset_workflow_by_id`), `ACTIVE_MODELS` (`gemini-3-flash-preview`, `gemini-3.1-flash-lite-preview`, `gemini-3.1-flash-lite`), `is_mock_key` short-circuit, `404` fast-fail & mocked `429` retry, compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, `adapt_offline_fallback` safety cap, dual `Altair` + `Matplotlib` charts, and Dark Mode toggle | All assertions passed cleanly (`0` unhandled exceptions) |
+| **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Executed end-to-end live against **`gemini-3-flash-preview` (`v1beta`)** across all `10` prompts (`P01` to `P10`) plus a `3`-point hyperparameter sweep (`Temp 0.25 / 0.50 / 0.85`, `Top-P 0.80 / 0.90 / 0.95`, `Top-K 20 / 35 / 40`) | **`10 / 10` prompts `OK (google-genai)`** (`9.0s` to `19.6s`, `Avoid_Count` `4` to `5`) + **`3 / 3` sweep `OK (google-genai)`** (`Zero_Unsafe_Drills = True`, latency chart saved inline) |
+| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes + Altair hover toolbar + native `⋮` popover) and `412x915` (Mobile, collapsed sidebar) | Crisp Base64 SVG XP Ring, Anatomical Injury Shield, Sport Active Zone pitch map, Fillable Water Bottle, and Trophy Crests; smooth `60fps` Guided Timer & `4-4-6` Box Breather iframe; unified clickable 3D pillar cards; same-rerun `Jordan Multi-Injury` XML/JSON sync; and `0px` horizontal overflow on mobile |
 
 ### Validated Simulation Excerpts
 
