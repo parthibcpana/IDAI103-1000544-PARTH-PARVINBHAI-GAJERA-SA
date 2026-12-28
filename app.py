@@ -1216,26 +1216,7 @@ if not st.session_state.onboarded:
     mascot_markup, _ = load_mascot_media_html()
     render_html(f'<div class="mobile-coach-hero">{mascot_markup}</div>')
 
-    # Clean Resume-from-localStorage banner if the user reopened the bare URL
-    st.iframe("""<!doctype html><html><body style="margin:0;padding:0;background:transparent;font-family:system-ui,sans-serif;">
-    <div id="rbox" style="display:none;background:#FFFDF7;border:1.5px solid #5DA698;border-radius:14px;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 20px rgba(15,27,36,0.12);">
-      <span style="font-size:13px;font-weight:700;color:#0F1B24;">Welcome back! We found your saved CoachBot profile.</span>
-      <a id="rlink" target="_top" href="#" style="background:#5DA698;color:#FFFDF7;text-decoration:none;padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:800;white-space:nowrap;">Resume Saved Session →</a>
-    </div>
-    <script>
-      try{
-        const tok=window.parent.localStorage.getItem('coachbot_cb_v2');
-        if(tok && tok.length>10){
-          const u=new URL(window.parent.location.href);
-          if(!u.searchParams.has('cb')){
-            u.searchParams.set('cb', tok);
-            document.getElementById('rlink').href=u.toString();
-            document.getElementById('rbox').style.display='flex';
-          }
-        }
-      }catch(e){}
-    </script></body></html>""", height=56)
-
+    # Clean Import Backup option for returning users (zero broken iframe navigation)
     c_left, c_right = st.columns([1.05, 1.0], gap="large")
     with c_left:
         with st.container(key="welcome_card"):
@@ -1378,7 +1359,7 @@ else:
     if nav2.button("2. Pain & Water Check-In", key="nav_btn_water", type="primary" if sec == "water" else "secondary", width="stretch"):
         st.session_state.active_section = "water"
         st.rerun()
-    if nav3.button("3. AI Prompts & Testing Lab", key="nav_btn_lab", type="primary" if sec == "lab" else "secondary", width="stretch"):
+    if nav3.button("3. My Prompts & AI Settings", key="nav_btn_lab", type="primary" if sec == "lab" else "secondary", width="stretch"):
         st.session_state.active_section = "lab"
         st.rerun()
 
@@ -1447,7 +1428,7 @@ else:
                     st.session_state.coach_bubble = f"Live AI plan ready in {meta['latency_ms']/1000:.1f}s ({meta['model']})."
                     st.rerun()
                 else:
-                    st.error(f"Gemini error ({meta['error']}). Logged in AI Prompts & Testing Lab.")
+                    st.error(f"Gemini error ({meta['error']}). Try again or switch model in My Prompts & AI Settings.")
 
         # Production Empty State (NO fake seed data before user asks!)
         if st.session_state.last_result is None:
@@ -1611,11 +1592,11 @@ else:
                     st.rerun()
 
     # --------------------------------------------------------------------------
-    # SECTION 3: AI PROMPTS & TESTING LAB (FOR EVALUATORS & POWER USERS)
+    # SECTION 3: MY PROMPTS & AI SETTINGS (CLEAN USER-ONLY CUSTOMIZATION)
     # --------------------------------------------------------------------------
     else:
-        st.caption("Inspect and edit all 10 specialized AI prompts, tune Gemini creativity settings, load edge-case test profiles, and export telemetry.")
-        st.markdown("### 1. All 10 Pre-Built Expert Prompts (Edit or Reset Anytime)")
+        st.caption("Customize any of your 10 coaching prompts, add your own routines, or adjust how creative the AI should be.")
+        st.markdown("### 1. Your 10 Coaching Prompts (Edit, Create, or Reset)")
         rev = int(st.session_state.get("cust_rev", 0))
         opts = [w["id"] for w in workflows] + ["+ Create Custom Prompt"]
         lbls = {w["id"]: f"{w['id']} · {w['plain_mode']} ({w['pillar']})" for w in workflows}
@@ -1625,7 +1606,7 @@ else:
             ec1, ec2 = st.columns(2, gap="small")
             new_n = ec1.text_input("Prompt Name", placeholder="e.g., Death Overs Bowling Prep")
             new_cat = ec2.selectbox("Category", [c["key"] for c in PILLAR_DECK])
-            new_inst = st.text_area("Exact AI Instructions", height=80, placeholder="Write the exact coaching rules and structure...")
+            new_inst = st.text_area("Exact AI Instructions", height=90, placeholder="Write the exact coaching rules and structure...")
             if st.button("Save New Prompt", type="primary") and new_n.strip() and new_inst.strip():
                 nid = f"P{11 + len(st.session_state.custom_workflows):02d}"
                 st.session_state.custom_workflows.append({"id": nid, "pillar": new_cat, "plain_mode": new_n.strip(), "tag": "Custom", "title": new_n.strip(), "temp": 0.45, "top_p": 0.90, "top_k": 40, "chart": "intensity", "instruction": new_inst.strip()})
@@ -1635,7 +1616,7 @@ else:
         else:
             cur = wf_map[pick_id]
             e_mode = st.text_input("Label", value=cur["plain_mode"], key=f"ed_lbl_{pick_id}_{rev}")
-            e_inst = st.text_area("Expert AI Prompt Instructions", value=cur["instruction"], height=105, key=f"ed_inst_{pick_id}_{rev}")
+            e_inst = st.text_area("Prompt Instructions", value=cur["instruction"], height=120, key=f"ed_inst_{pick_id}_{rev}")
             sb1, sb2, sb3 = st.columns(3, gap="small")
             if sb1.button("Save Changes", key=f"save_wf_{pick_id}", type="primary", width="stretch"):
                 upd = {"plain_mode": e_mode.strip() or cur["plain_mode"], "instruction": e_inst.strip() or cur["instruction"]}
@@ -1658,57 +1639,11 @@ else:
                 st.rerun()
 
         render_html('<div class="ed-sec"></div>')
-        st.markdown("### 2. Gemini Model & Creativity Tuning")
+        st.markdown("### 2. AI Model & Creativity Settings")
         m_pool = discover_live_models(api_key)
-        st.selectbox("Active Gemini Model (404 fast-fail + 429/503 retry)", m_pool, index=0, key="lab_model")
+        st.selectbox("AI Model", m_pool, index=0, key="lab_model")
         h1, h2, h3 = st.columns(3, gap="small")
-        h1.slider("Temperature (Lower = Safer, Higher = Creative)", 0.10, 0.95, 0.25 if athlete["injuries"] else 0.30, 0.05, key="lab_temp")
-        h2.slider("Top-P", 0.70, 1.00, 0.88, 0.02, key="lab_top_p")
-        h3.slider("Top-K", 10, 60, 40, 5, key="lab_top_k")
-        evo_rows = "".join(f"<tr><td><strong>{v}</strong></td><td>{f}</td><td>{r}</td></tr>" for v, f, r in [
-            ("v1", "Suggested lunges despite knee strain", "Structured XML Athlete Profile + Youth Tone"),
-            ("v2", "Multi-injury leaked skipping/overhead work", "Joint-intersection lock + Temp 0.25"),
-            ("v3", "Zero-seed production flow, plain English & deep P01-P10", "3 distinct tabs + live persistence + 10 expert prompts"),
-        ])
-        render_html(f'<table class="ed-tbl"><thead><tr><th>Ver</th><th>Issue Fixed</th><th>Upgrade</th></tr></thead><tbody>{evo_rows}</tbody></table>')
-
-        render_html('<div class="ed-sec"></div>')
-        st.markdown("### 3. 1-Click Test Profiles (Multi-Injury & Position Edge Cases)")
-        p_keys = list(EVAL_PRESETS.keys())
-        r1c1, r1c2 = st.columns(2, gap="small")
-        r2c1, r2c2 = st.columns(2, gap="small")
-        for col, pk in zip((r1c1, r1c2, r2c1, r2c2), p_keys):
-            if col.button(pk, key=f"preset_{pk[:8]}", width="stretch"):
-                st.session_state["_pending_eval_preset"] = pk
-                st.rerun()
-
-        render_html('<div class="ed-sec"></div>')
-        st.markdown("### 4. Before vs. After & Compiled Prompt Inspector")
-        p_cur = st.session_state.last_meta.get("prompt_cfg", wf_map.get(st.session_state.selected_prompt_id, workflows[0]))
-        fresh_sys, fresh_usr = build_coachbot_prompt(athlete, p_cur, st.session_state.get("custom_note_input", ""), st.session_state.weather_ctx)
-        ev_v = st.radio("View", ["Before vs. After", "Exact Prompt & JSON Output"], horizontal=True)
-        if ev_v == "Before vs. After":
-            d1, d2 = st.columns(2, gap="small")
-            d1.markdown("**Before (Generic Advice)**")
-            d1.info("Drink water, do sprints and pushups three times a week, eat healthy meals, and stop if anything hurts.")
-            d2.markdown("**After (Personalized & Safe)**")
-            out_items = (st.session_state.last_result or {}).get("main_drills", [])
-            d2.success("\n\n".join(f"- {d}" for d in out_items) if out_items else "Click 'Build My AI Plan' or load a test profile above to inspect output.")
-        else:
-            st.code(f"[SYSTEM]\n{fresh_sys}\n\n[USER]\n{fresh_usr}", language="markdown")
-            st.code(st.session_state.last_meta.get("raw_text") or json.dumps(st.session_state.last_result or {}, indent=2), language="json")
-
-        render_html('<div class="ed-sec"></div>')
-        st.markdown("### 5. Clarity Rating & Session Log Export")
-        r1, r2, r3 = st.columns([1.2, 0.9, 0.9], gap="small")
-        rating = r1.select_slider("Clarity Rating (1-5)", [1, 2, 3, 4, 5], value=5)
-        role_v = r2.selectbox("Rated By", ["Youth Athlete", "PE Teacher", "Team Coach"])
-        if r3.button("Save Rating", width="stretch") and st.session_state.run_logs:
-            st.session_state.run_logs[0]["Rating"] = f"{rating}/5 ({role_v})"
-            st.toast(f"Saved {rating}/5 ({role_v}).")
-        if st.session_state.run_logs:
-            df_l = pd.DataFrame(st.session_state.run_logs)
-            st.dataframe(df_l, width="stretch", hide_index=True)
-            st.download_button("Download Session Log (.csv)", df_l.to_csv(index=False), file_name="coachbot_logs.csv", mime="text/csv")
-        else:
-            st.info("Clean session (0 live Gemini queries logged yet). Click 'Build My AI Plan' in 1. My Coach Plan to log live latency.")
+        h1.slider("Creativity / Temperature (Lower = Safer)", 0.10, 0.95, 0.25 if athlete["injuries"] else 0.30, 0.05, key="lab_temp")
+        h2.slider("Focus / Top-P", 0.70, 1.00, 0.88, 0.02, key="lab_top_p")
+        h3.slider("Variety / Top-K", 10, 60, 40, 5, key="lab_top_k")
+        st.caption("Tip: Keep Temperature low (`0.25 - 0.30`) for injury recovery and workouts; raise it (`0.65 - 0.80`) for creative meal ideas, tactics, and visualization scripts.")
