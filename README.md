@@ -22,7 +22,7 @@
 
 | Artifact | Purpose | Direct Link |
 | :--- | :--- | :--- |
-| **Main Web App** | 3D CoachBot AI Locker: `Train · Daily Coaching` (unified 3D pillar cards, Base64 SVG Body Shield & Sport Zone maps, 60fps Guided Timer, XP Quests, `Ask Coach` live adapt), `Check-In · Hydration & Trophies` (0-10 pain interlock, fillable SVG water bottle, Trophy crests), and `AI Lab & Evaluator Hub` (`P01-P10` editor, single tuning lab, 2x2 presets, live XML/JSON) | [app.py](app.py) |
+| **Main Web App** | Adaptive CoachBot AI Studio: `Coach Session` (5 3D category cards, Anatomical Injury Shield SVG, sport-specific pitch/court/track SVGs, responsive guided timer & 4-4-6 breather, distinct `P01-P10` drill/meal/tactic/visualization outputs, `Ask Coach` targeted adapt), `Readiness & Hydration` (injury-synced 0-10 pain interlock, fillable SVG water bottle, live heat target), and `Evaluator & Prompt Lab` (`P01-P10` editor, tuning lab, 2x2 presets, live XML/JSON) | [app.py](app.py) |
 | **Experiment Notebook** | Prompt compiler checks, refinement ledger, and live tuning sweeps | [experiments.ipynb](experiments.ipynb) |
 | **Dependencies** | Exact package manifest for Streamlit Cloud deployment | [requirements.txt](requirements.txt) |
 | **Theme Configuration** | Dual Light (`#FAF7F0` + `#D92D20`) and Dark (`#0F1B24` + `#EF4444`) config | [.streamlit/config.toml](.streamlit/config.toml) |
@@ -68,11 +68,11 @@ Before writing application code, I sketched a calm sky-blue (`#7BC4F6`) welcome 
 
 ```mermaid
 flowchart LR
-    U["Welcome Screen (Sport, Position, Gear, Shield & About Me)"] --> P["3D Coach Locker HUD (Avatar, Speech Bubble & SVG XP Ring)"]
-    P --> F["Train · Daily Coaching (5 Unified 3D Cards + SVG Shield & Sport Map)"]
+    U["Welcome Screen (Profile, Sport, Gear, Injury Shield & About Me)"] --> P["Coach HUD (3D Avatar, Coach Bubble & Session Progress Ring)"]
+    P --> F["Coach Session (5 3D Category Cards, Shield SVG & Sport Pitch/Court/Track Map)"]
     F --> M["Gemini Engine (gemini-3-flash-preview -> 3.1-flash-lite-preview -> 3.1-flash-lite, 404 Fast-Fail)"]
-    M --> V["60fps Guided Timer, Drill Quests, Live Adapt, Check-In Bottle & Trophies"]
-    V --> L["AI Lab & Evaluator Hub (P01-P10 Editor, v1->v3 Ledger, XML/JSON & CSV)"]
+    M --> V["Workflow Outputs (Drills w/ Sets & Cues, 7-Day Meal Matrix, Tactics, 90s Script, Timer & Hydration)"]
+    V --> L["Evaluator & Prompt Lab (P01-P10 Editor, v1->v3 Ledger, XML/JSON & CSV)"]
 ```
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
@@ -124,9 +124,9 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
 
 | Verification Suite | Scope Checked | Result Observed |
 | :--- | :--- | :--- |
-| **Automated AppTest (`verify_app.py`)** | Light-forced Welcome CSS (`color-scheme: light !important`), Base64 SVG generators (`svg_body_shield`, `svg_sport_zone`, `svg_water_bottle`, `svg_xp_ring`), `10`-workflow matrix (`P01` to `P10`) + isolated reset (`reset_workflow_by_id`), `ACTIVE_MODELS` (`gemini-3-flash-preview`, `gemini-3.1-flash-lite-preview`, `gemini-3.1-flash-lite`), `is_mock_key` short-circuit, `404` fast-fail & mocked `429` retry, compound `Ankle Sprain + Shoulder Impingement` & `Dairy + Peanuts` bounds, `adapt_offline_fallback` safety cap, dual `Altair` + `Matplotlib` charts, and Dark Mode toggle | All assertions passed cleanly (`0` unhandled exceptions) |
+| **Automated AppTest (`verify_app.py`)** | Light-forced Welcome CSS (`color-scheme: light !important`), sport-specific SVG generators (`Cricket` oval pitch w/ full position label, `Basketball` court, `Athletics` track), workflow-specific outputs (`P04` 7-day allergen-free meal matrix, `P07` sport-accurate `drinks break` hydration, `P03` tactical scenarios, `P08` 90s visualization script, `P01/P02` sets/reps/how-to cues), targeted `Ask Coach` Drill 2 replacement, reload persistence round-trip, zero `components.v1.html` deprecations, initial injury pain sync (`Knee Strain` -> `4/10`), `ACTIVE_MODELS` 404 fast-fail & mocked 429 retry | All assertions passed cleanly (`0` unhandled exceptions) |
 | **Notebook Verification ([experiments.ipynb](experiments.ipynb))** | Executed end-to-end live against **`gemini-3-flash-preview` (`v1beta`)** across all `10` prompts (`P01` to `P10`) plus a `3`-point hyperparameter sweep (`Temp 0.25 / 0.50 / 0.85`, `Top-P 0.80 / 0.90 / 0.95`, `Top-K 20 / 35 / 40`) | **`10 / 10` prompts `OK (google-genai)`** (`9.0s` to `19.6s`, `Avoid_Count` `4` to `5`) + **`3 / 3` sweep `OK (google-genai)`** (`Zero_Unsafe_Drills = True`, latency chart saved inline) |
-| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Light & Dark modes + Altair hover toolbar + native `⋮` popover) and `412x915` (Mobile, collapsed sidebar) | Crisp Base64 SVG XP Ring, Anatomical Injury Shield, Sport Active Zone pitch map, Fillable Water Bottle, and Trophy Crests; smooth `60fps` Guided Timer & `4-4-6` Box Breather iframe; unified clickable 3D pillar cards; same-rerun `Jordan Multi-Injury` XML/JSON sync; and `0px` horizontal overflow on mobile |
+| **Browser UI & Responsive QA** | Inspected live rendered app at `1400x850` (Welcome + expanded `Personalize More` cream textarea, Light & Dark modes, `7-Day Meal Plan`, `Game Tactics`, `Ask Coach`, `Edit Memory` dialog, `Readiness & Hydration`, `Evaluator & Prompt Lab`, `F5` reload persistence) and `412x915` (Mobile, wrapped Guided Timer `st.iframe`) | Zero console errors on `F5` reload restore; unclipped `Start`, `Reset`, `30s`, `45s`, `60s`, and `4-4-6 Calm` pills at `412px`; `0px` horizontal overflow on mobile |
 
 ### Validated Simulation Excerpts
 
@@ -149,10 +149,10 @@ CoachBot AI implements all **10 specialized prompt workflows** (5 core coaching 
   <img src="assets/screenshots/studio_tour.gif" alt="CoachBot AI walkthrough across Welcome, Light Studio, Black and Crimson Dark Mode, and Tuning Logs" width="760"/>
 </p>
 
-| Welcome Screen (`#7BC4F6` + `#5DA698` + `#F7E7BE`) | Coaching Studio & Load Optimizer (Light Mode) |
+| Welcome Screen (`#7BC4F6` + `#5DA698` + `#F7E7BE`) | Coach Session & Cricket Pitch Shield (Light Mode) |
 | :---: | :---: |
-| <a href="assets/screenshots/welcome_screen.png"><img src="assets/screenshots/welcome_screen.png" alt="CoachBot AI Welcome Screen" width="420"/></a> | <a href="assets/screenshots/dashboard_light.png"><img src="assets/screenshots/dashboard_light.png" alt="CoachBot AI Light Mode Coaching Studio" width="420"/></a> |
-| **Structured Bento Drills (`Action + Why`)** | **Black & Crimson Studio (Dark Mode)** |
-| <a href="assets/screenshots/bento_studio_light.png"><img src="assets/screenshots/bento_studio_light.png" alt="CoachBot AI Structured Bento Coaching Cards" width="420"/></a> | <a href="assets/screenshots/dashboard_dark.png"><img src="assets/screenshots/dashboard_dark.png" alt="CoachBot AI Dark Mode Coaching Studio" width="420"/></a> |
-| **Mobile Responsive View (`412px`)** | **Interactive Walkthrough Reel** |
-| <a href="assets/screenshots/mobile_responsive.png"><img src="assets/screenshots/mobile_responsive.png" alt="CoachBot AI Mobile Responsive Layout" width="260"/></a> | Click any panel to open full-resolution UI proof across Desktop Light, Dark Mode, and Mobile viewports. |
+| <a href="assets/screenshots/welcome_screen.png"><img src="assets/screenshots/welcome_screen.png" alt="CoachBot AI Welcome Screen" width="420"/></a> | <a href="assets/screenshots/dashboard_light.png"><img src="assets/screenshots/dashboard_light.png" alt="CoachBot AI Light Mode Coach Session" width="420"/></a> |
+| **7-Day Athlete Meal Matrix (`P04` Light Mode)** | **Dark Mode Studio & Tactics IQ** |
+| <a href="assets/screenshots/bento_studio_light.png"><img src="assets/screenshots/bento_studio_light.png" alt="CoachBot AI 7-Day Meal Plan Matrix" width="420"/></a> | <a href="assets/screenshots/dashboard_dark.png"><img src="assets/screenshots/dashboard_dark.png" alt="CoachBot AI Dark Mode Coach Session" width="420"/></a> |
+| **Mobile Responsive View (`412px` Wrapped Timer)** | **Evaluator & Prompt Lab (Dark Mode)** |
+| <a href="assets/screenshots/mobile_responsive.png"><img src="assets/screenshots/mobile_responsive.png" alt="CoachBot AI Mobile Responsive Layout" width="260"/></a> | <a href="assets/screenshots/logs_tuning_dark.png"><img src="assets/screenshots/logs_tuning_dark.png" alt="CoachBot AI Evaluator and Prompt Lab" width="420"/></a> |
