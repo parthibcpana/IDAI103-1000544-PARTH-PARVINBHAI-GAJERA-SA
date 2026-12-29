@@ -25,7 +25,7 @@
 | **Experiment Notebook (`experiments.ipynb`)** | Live `P01-P10` Gemini execution (`10/10 OK`), hyperparameter tuning sweep (`3/3 OK`), and inline latency plots | [experiments.ipynb](experiments.ipynb) |
 | **Dependencies (`requirements.txt`)** | Deployment package manifest using Google's active `google-genai` SDK | [requirements.txt](requirements.txt) |
 | **Theme Config (`.streamlit/config.toml`)** | Full Light (`#FAF7F0` + `#D92D20`) and Dark (`#0F1B24` + `#EF4444`) parity | [.streamlit/config.toml](.streamlit/config.toml) |
-| **Public App URL** | Hosted Streamlit Community Cloud deployment | *Pending final user Streamlit Cloud link* |
+| **Public App URL** | Hosted Streamlit Community Cloud deployment | [idai103-1000544-parth-parvinbhai-gajera-sa.streamlit.app](https://idai103-1000544-parth-parvinbhai-gajera-sa.streamlit.app/) |
 
 > **Design Split:** The live app (`app.py`) is strictly kept clean for real youth athletes (zero fake seed data, zero jargon, zero evaluator clutter). All validation tests, `Before vs. After` comparisons, `v1 -> v2 -> v3` logs, and edge-case proofs live right here in `README.md` and `experiments.ipynb`.
 
@@ -192,6 +192,8 @@ Every prompt is engineered (`>= 200` chars of specific coaching rules) inside [a
 | <a href="assets/screenshots/bento_studio_light.png"><img src="assets/screenshots/bento_studio_light.png" alt="CoachBot AI 7-Day Meal Plan Matrix" width="420"/></a> | <a href="assets/screenshots/dashboard_dark.png"><img src="assets/screenshots/dashboard_dark.png" alt="CoachBot AI Dark Mode Coaching Studio" width="420"/></a> |
 | **Mobile Responsive View (`412px` Wrapped Timer)** | **My Prompts & AI Settings (User-Only)** |
 | <a href="assets/screenshots/mobile_responsive.png"><img src="assets/screenshots/mobile_responsive.png" alt="CoachBot AI Mobile Layout" width="260"/></a> | <a href="assets/screenshots/logs_tuning_dark.png"><img src="assets/screenshots/logs_tuning_dark.png" alt="CoachBot AI Prompts and AI Settings" width="420"/></a> |
+| **Google AI Studio API Key Setup (Masked)** | **Streamlit Cloud Secrets Configuration (Masked)** |
+| <a href="assets/screenshots/AI_Studio.png"><img src="assets/screenshots/AI_Studio.png" alt="Google AI Studio Masked API Keys" width="420"/></a> | <a href="assets/screenshots/StreamLit_Settings.png"><img src="assets/screenshots/StreamLit_Settings.png" alt="Streamlit Community Cloud Masked Secrets" width="420"/></a> |
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
 

@@ -5,9 +5,6 @@ from pathlib import Path
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
-import altair as alt
-import matplotlib.pyplot as plt
-import pandas as pd
 import requests
 import streamlit as st
 from dotenv import load_dotenv
@@ -663,7 +660,7 @@ def load_welcome_backdrop_uri() -> str:
 
 
 @st.cache_data(show_spinner=False)
-def load_coach_png_fallback_uri(max_h: int = 820) -> str:
+def load_coach_png_fallback_uri(max_h: int = 560) -> str:
     png_path = MASCOT_DIR / "coach_3d.png"
     if not png_path.is_file():
         return ""
@@ -671,13 +668,13 @@ def load_coach_png_fallback_uri(max_h: int = 820) -> str:
         rgba = im.convert("RGBA")
         rgba.thumbnail((int(max_h * 0.68), max_h), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
-        rgba.save(buf, format="WEBP", quality=88, alpha_quality=100, method=4)
+        rgba.save(buf, format="WEBP", quality=78, alpha_quality=85, method=4)
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 @st.cache_data(show_spinner=False)
 def load_mascot_media_html() -> tuple[str, str]:
-    fb = load_coach_png_fallback_uri(820)
+    fb = load_coach_png_fallback_uri(560)
     err = f' onerror="this.onerror=null;this.src=\'{fb}\';"' if fb else ""
     if (MASCOT_DIR / "mascot_wave.webp").is_file():
         b64 = base64.b64encode((MASCOT_DIR / "mascot_wave.webp").read_bytes()).decode("ascii")
@@ -806,9 +803,9 @@ def get_welcome_css(backdrop_uri: str) -> str:
     )
     return f"""<style>
       :root, [data-testid="stAppViewContainer"], [data-testid="stApp"] {{ color-scheme: light !important; }}
-      [data-testid="stAppViewContainer"], [data-testid="stApp"], [data-testid="stMain"] {{ {bg_rule} color: #0F1B24 !important; }}
+      [data-testid="stAppViewContainer"], [data-testid="stApp"], [data-testid="stMain"] {{ {bg_rule} color: #0F1B24 !important; background-attachment: fixed !important; }}
       [data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="collapsedControl"] {{ display: none !important; }}
-      [data-testid="stMain"] .block-container {{ max-width: 1180px !important; padding-top: 3.4rem !important; padding-bottom: 1rem !important; }}
+      [data-testid="stMain"] .block-container {{ max-width: 1180px !important; padding-top: 3.4rem !important; padding-bottom: 1.5rem !important; }}
       .di-notch-host {{ position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; justify-content: center; max-width: 96vw; }}
       .di-notch {{ position: relative; display: inline-flex; align-items: center; gap: 10px; background: #F7E7BE; color: #0F1B24; padding: 0.44rem 1.25rem 0.52rem 1.15rem; border-radius: 0 0 22px 22px; white-space: nowrap; box-shadow: 0 10px 26px rgba(15, 27, 36, 0.14); }}
       .di-cam {{ display: inline-flex; align-items: center; background: #0F1B24; padding: 0.2rem 0.42rem; border-radius: 99px; }}
@@ -830,10 +827,9 @@ def get_welcome_css(backdrop_uri: str) -> str:
       .st-key-welcome_continue_btn button * {{ color: #FFFDF7 !important; -webkit-text-fill-color: #FFFDF7 !important; }}
       .ed-crumb {{ font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #2E7D6F; margin: 0.2rem 0 0.6rem 0; }}
       .ready-status-pill {{ background: #E0F2FE; color: #0F1B24; border-radius: 10px; padding: 0.44rem 0.75rem; font-size: 0.8rem; font-weight: 700; margin: 0.3rem 0 0.45rem 0; }}
-      .mascot-stage {{ position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 430px; }}
-      .mascot-cutout {{ height: clamp(350px, 56vh, 490px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(15, 27, 36, 0.18)); }}
-      .mobile-coach-hero {{ display: none; }}
-      @media (max-width: 520px) {{ .di-extra {{ display: none !important; }} .mascot-stage {{ display: none !important; }} .mobile-coach-hero {{ display: flex; justify-content: center; margin-bottom: 0.25rem; }} .mobile-coach-hero img {{ height: 112px; width: auto; object-fit: contain; }} [data-testid="stMain"] .block-container {{ padding-top: 2.75rem !important; }} }}
+      .mascot-stage {{ position: fixed; right: 4vw; bottom: 0; width: 42vw; max-width: 560px; height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; pointer-events: none; z-index: 2; }}
+      .mascot-cutout {{ height: clamp(460px, 80vh, 690px); width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 20px 30px rgba(15, 27, 36, 0.2)); }}
+      @media (max-width: 780px) {{ .di-extra {{ display: none !important; }} .mascot-stage {{ position: relative; right: auto; bottom: auto; width: 100%; max-width: none; height: auto; margin-bottom: 0.35rem; }} .mascot-cutout {{ height: 150px; }} [data-testid="stMain"] .block-container {{ padding-top: 2.85rem !important; }} }}
     </style>"""
 
 
@@ -1087,7 +1083,8 @@ def call_gemini_coach(sys_msg: str, user_msg: str, model_name: str, temp: float,
 FOCUS_COLORS = {"Match Load": "#0284C7", "Game Smarts": "#5DA698", "Fitness / Core": "#D97706", "Rest / Recovery": "#94A3B8"}
 
 
-def render_coach_chart(chart_rows: list[dict], chart_type: str, dark: bool) -> plt.Figure:
+def render_coach_chart(chart_rows: list[dict], chart_type: str, dark: bool):
+    import matplotlib.pyplot as plt
     T = get_theme_tokens(dark)
     fig, ax = plt.subplots(figsize=(6.0, 2.3), dpi=130)
     fig.patch.set_facecolor(T["surface"]); ax.set_facecolor(T["surface"])
@@ -1104,6 +1101,8 @@ def render_coach_chart(chart_rows: list[dict], chart_type: str, dark: bool) -> p
 def render_coach_altair(chart_rows: list[dict], chart_type: str, dark: bool):
     if not chart_rows:
         return
+    import altair as alt
+    import pandas as pd
     T, df = get_theme_tokens(dark), pd.DataFrame(chart_rows)
     df["value"] = pd.to_numeric(df["value"], errors="coerce").fillna(0)
     if "Focus" not in df.columns:
@@ -1214,10 +1213,10 @@ if not st.session_state.onboarded:
     badge_txt = f"{w_sp} · {'Protecting: ' + w_inj_live if w_inj_live != 'None (Healthy)' else 'Healthy & Ready'}"
     render_html(f'<div class="di-notch-host"><div class="di-notch"><span class="di-cam"><span class="di-dot"></span></span><span class="di-title">Welcome to Coach AI</span><span class="di-extra">{html.escape(badge_txt)}</span></div></div>')
     mascot_markup, _ = load_mascot_media_html()
-    render_html(f'<div class="mobile-coach-hero">{mascot_markup}</div>')
+    render_html(f'<div class="mascot-stage">{mascot_markup}</div>')
 
     # Clean Import Backup option for returning users (zero broken iframe navigation)
-    c_left, c_right = st.columns([1.05, 1.0], gap="large")
+    c_left, _ = st.columns([1.05, 1.0], gap="large")
     with c_left:
         with st.container(key="welcome_card"):
             render_html('<div style="color:#0F1B24;font-size:1.28rem;font-weight:900;letter-spacing:-0.3px;">Your personal youth sports coach</div><div class="ed-crumb">01 Tell Us About You &nbsp;·&nbsp; 02 Ask CoachBot &nbsp;·&nbsp; 03 Train Safely</div>')
@@ -1269,8 +1268,6 @@ if not st.session_state.onboarded:
                 st.session_state.coach_bubble = f"Ready for you, {nm}! Click 'Build My AI Plan' to get your personalized {w_pos} plan."
                 st.session_state.onboarded = True
                 st.rerun()
-    with c_right:
-        render_html(f'<div class="mascot-stage">{mascot_markup}</div>')
 
 # ------------------------------------------------------------------------------
 # SCREEN 1: 3 CLEARLY SEPARATED SECTIONS (1 · MY COACH | 2 · CHECK-IN | 3 · AI LAB)
